@@ -1,0 +1,1 @@
+# SafeNet API endpoints package
