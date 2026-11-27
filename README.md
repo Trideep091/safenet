@@ -1,125 +1,445 @@
-# SafeNet: Scam Detection and Incident Response Platform
+# SafeNet | Scam Detection & Incident Response Platform
 
-SafeNet is a mobile-first scam verification and emergency incident-response Progressive Web App (PWA) designed for Indian digital users. It combines deterministic heuristic threat analysis with clear, category-specific recovery steps so citizens know how to respond before clicking links, entering credentials, or transferring money.
+**Pause. Verify. Stay Safe.**
 
-SafeNet is an open public-interest utility. There is no pricing, no paid subscription tiers, and no advertisements.
+SafeNet is an India-focused scam detection and incident-response platform designed to protect people from digital fraud. It helps users identify suspicious messages, phishing links, fraudulent emails, malicious QR codes, deceptive screenshots, and potentially harmful Android applications.
 
----
-
-## 1. Supported Input Channels
-
-1. **SMS and WhatsApp Analysis:** Detects prevalent Indian scam vectors including fake electricity bill disconnections, fraudulent bank KYC warnings, UPI collect requests disguised as rewards, India Post customs fees, CBI/police digital arrest threats, part-time job task fraud, and lottery claims across English, Hinglish, Hindi, Bengali, Marathi, and Kannada.
-2. **Dedicated Email Forensics:** Analyzes pasted email headers or uploaded RFC 822 `.eml` files. Flags sender and Reply-To domain mismatches, display-name spoofing (e.g. claiming to be State Bank of India from a `@gmail.com` address), SPF/DKIM/DMARC authentication failures, deceptive HTML anchor links where visible text differs from the real href target, and dangerous executable/script attachments (`.apk`, `.exe`, `.html`, `.zip`, `.pdf.exe`). Never opens remote content or executes attachments.
-3. **URL and Domain Heuristics:** Evaluates links against an official allowlist (`.gov.in`, `.nic.in`, `.sbi`, major banks), checks for punycode homographs (`xn--`), raw IP addresses, excessive subdomains, link shorteners, suspicious TLDs (`.xyz`, `.top`, `.cam`, `.work`), and lookalike brands targeting Indian banking and UPI infrastructure.
-4. **QR Code Verification:** Decodes QR codes directly in the browser via `jsQR` through camera scanning or image upload. Analyzes UPI deep links (`upi://pay`) for deceptive merchant names, disguised collect requests, and suspicious amounts.
-5. **Screenshot OCR:** In-browser client-side OCR using Tesseract.js for instant text extraction from mobile screenshots, backed by an optional server-side OCR endpoint that returns explicit status if system Tesseract is unavailable.
-6. **Android APK Static Inspection:** Safely unpacks APK packages as zip archives to inspect `AndroidManifest.xml` permissions (`BIND_ACCESSIBILITY_SERVICE`, `RECEIVE_SMS`, `READ_CONTACTS`, `SYSTEM_ALERT_WINDOW`, `BIND_DEVICE_ADMIN`) and binary strings for predatory loan clauses. Never executes or installs the package.
+By combining explainable rule-based threat detection with actionable incident-response guidance, SafeNet helps users understand not only whether something looks suspicious, but also what they should do next.
 
 ---
 
-## 2. Emergency Incident Response Matrix
+## The Problem
 
-SafeNet reads ordered action guidance from `rules/actions.yaml`, keyed by Threat Category x Risk Level x User Intervention State:
+Digital fraud is becoming increasingly sophisticated. Scammers exploit urgency, impersonate trusted organizations, and manipulate people into sharing sensitive information or transferring money.
 
-- **State 1 (I have not acted):** Preventative instructions. Do not click links, do not call numbers provided in the message, and report the sender phone number on Sanchar Saathi (Chakshu) to disconnect scam lines.
-- **State 2 (I clicked or entered details):** Rapid credential protection. Immediate instructions to reset UPI PIN, change netbanking passwords, freeze netbanking access via official bank customer care, and monitor incoming SMS for unauthorized OTP requests.
-- **State 3 (I transferred money):** Golden hour financial emergency protocols:
-  - **National Cyber Crime Helpline: Dial 1930 immediately.** Calling within 2 to 3 hours allows financial institutions to freeze recipient transit accounts before funds are withdrawn.
-  - **National Cyber Crime Portal:** https://cybercrime.gov.in
-  - **Telecom Scam Reporting (Chakshu):** https://sancharsaathi.gov.in
-  - **Official Bank Escalation:** Contact bank using only the number printed on debit cards or verified apps, never numbers from suspect messages.
-  - **Complaint Generator:** Generates a structured incident text file ready for copy-pasting into official police portals.
-  - **WhatsApp Alert Helper:** Formats non-alarmist warning text to protect family members from similar campaigns.
+Common examples include:
+- Fake bank KYC verification messages.
+- UPI payment and cashback scams.
+- Fraudulent electricity disconnection alerts.
+- Fake job and work-from-home offers.
+- Phishing websites and deceptive QR codes.
+- Digital arrest and law-enforcement impersonation.
+- Malicious Android applications disguised as legitimate services.
 
----
+Many users recognize a scam only after losing money or sharing confidential information.
 
-## 3. Strict Design and Accessibility System
-
-SafeNet strictly adheres to a calm, trustworthy public-service design specification:
-
-- **Color Palette:** Warm off-white paper background (`#F3EFE6`), paper card surface (`#FAF8F5`), near-black ink text (`#1C1B18`), and single deep forest green brand color (`#1F4D3A`).
-- **Accessible Risk Scale:** Muted earthy indicators meeting WCAG AAA contrast for verdicts:
-  - Low Risk: `#2F6B4F` with ShieldCheck icon
-  - Medium Risk: `#9A6A0B` with WarningCircle icon
-  - High Risk: `#B04A12` with WarningDiamond icon
-  - Critical Risk: `#8E1B1B` with WarningOctagon icon
-  - Visual meaning is never communicated by color alone: each risk state carries a distinct icon shape and text label.
-- **Typography:** Source Serif 4 (headings), IBM Plex Sans (body and UI), IBM Plex Mono (technical codes and scores), with Noto Sans Devanagari, Bengali, and Kannada fallbacks.
-- **Surfaces and Layout:** Flat solid colors only: no drop shadows, no glassmorphism, no backdrop blur, no gradients, and no colored left stripes. 1px solid borders with tight 2px to 4px corners.
-- **Iconography:** `@phosphor-icons/react` at regular weight only. Zero emojis anywhere in UI or documentation.
+**SafeNet aims to move digital fraud protection from reactive awareness to proactive prevention and guided response.**
 
 ---
 
-## 4. Privacy and Cryptographic Protections
+## What SafeNet Does
 
-- **Zero Raw Text Logging:** Raw messages, emails, phone numbers, and recipient addresses are never stored in the database or written to disk.
-- **Salted HMAC Domain Hashes:** Domain names are hashed using HMAC-SHA256 with a private server-side secret key (`SALT_SECRET`). This prevents rainbow-table dictionary inversion while enabling aggregate threat metrics.
+SafeNet provides multiple analysis capabilities through a unified platform.
+
+### 1. Message & SMS Scam Detection
+Analyze suspicious SMS and WhatsApp messages to identify:
+- Fake KYC and account-blocking warnings.
+- Urgent payment requests.
+- Fraudulent lottery and reward claims.
+- Fake electricity bill notifications.
+- Suspicious phone numbers and embedded links.
+- Common social-engineering patterns.
+
+Supports English, Hinglish, Hindi, Bengali, Marathi, and Kannada detection patterns.
+
+### 2. Email Forensics
+Inspect suspicious emails by analyzing:
+- Sender and Reply-To mismatches.
+- Display-name impersonation.
+- SPF, DKIM, and DMARC authentication results.
+- Misleading hyperlinks.
+- Potentially dangerous attachments.
+- Suspicious email headers.
+
+Supports pasted email data and `.eml` file analysis.
+
+### 3. URL & Website Risk Analysis
+Evaluate suspicious URLs using heuristic checks for:
+- Lookalike domains and brand impersonation.
+- Punycode and homograph attacks.
+- Suspicious top-level domains.
+- Raw IP-based URLs.
+- Excessive subdomains.
+- URL shorteners.
+- Suspicious domain structures.
+
+### 4. QR Code Verification
+Decode and inspect QR codes using:
+- Camera-based scanning.
+- QR image uploads.
+- UPI payment link analysis.
+- Suspicious payment destination indicators.
+- Deceptive merchant and payment information.
+
+### 5. Screenshot Analysis
+Extract text from screenshots using OCR and analyze the extracted content for suspicious patterns.
+
+Useful for examining:
+- Payment screenshots.
+- Fraudulent messages.
+- Fake customer-support conversations.
+- Suspicious advertisements.
+- Banking and delivery notifications.
+
+### 6. Android APK Inspection
+Perform static inspection of Android APK files without installing or executing them.
+
+Analyze:
+- AndroidManifest.xml permissions.
+- Accessibility service permissions.
+- SMS and contacts access.
+- Device administrator capabilities.
+- Overlay permissions.
+- Suspicious application indicators.
+- Potential predatory loan application patterns.
+
+### 7. Incident Response & Recovery
+SafeNet does not stop at detection. It provides guidance based on the user's situation.
+
+| User situation | Recommended response |
+|---|---|
+| Haven't interacted | Avoid clicking, replying, or sharing information. |
+| Clicked or shared details | Secure accounts, reset credentials, and contact official service providers. |
+| Transferred money | Contact the bank immediately and call India's cybercrime helpline 1930. |
+
+Additional support includes:
+- Structured incident report generation.
+- Family and community scam-warning messages.
+- Official cybercrime reporting resources.
 
 ---
 
-## 5. Technology Stack
+## How It Works
 
-- **Backend:** Python 3.11, FastAPI, Pydantic v2, SQLAlchemy 2 (async), aiosqlite / PostgreSQL, PyYAML.
-- **Frontend:** Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, `@phosphor-icons/react`, jsQR, Tesseract.js, Recharts.
-- **PWA Shell:** Web app manifest and offline caching service worker.
-- **Containerization:** Multi-stage Dockerfiles and `docker-compose.yml`.
+1. **Submit:** Paste a message, enter a URL, upload a screenshot, email, QR image, or APK.
+2. **Analyze:** SafeNet processes the submitted content using the relevant detection module.
+3. **Detect:** The engine evaluates suspicious patterns, metadata, permissions, and other indicators.
+4. **Assess:** Receive a risk assessment with the indicators contributing to the result.
+5. **Respond:** Get actionable recommendations based on the identified threat and your situation.
 
 ---
 
-## 6. Local Development Setup
+## Technology Stack
 
-### Backend Setup
+| Component | Technologies |
+|---|---|
+| Frontend | Next.js 14, React 18, TypeScript |
+| Styling | Tailwind CSS |
+| Backend | Python, FastAPI |
+| Validation | Pydantic v2 |
+| Database | SQLAlchemy 2, SQLite, PostgreSQL support |
+| QR Detection | jsQR |
+| OCR | Tesseract.js, Pytesseract |
+| Configuration | PyYAML |
+| Rate Limiting | Redis support, in-memory fallback |
+| Testing | Pytest, Pytest-Asyncio |
+| Deployment | Docker, Docker Compose, Vercel configuration |
+
+---
+
+## Detection Methodology
+
+SafeNet primarily uses a deterministic, rule-based heuristic detection engine.
+
+The system evaluates known fraud indicators, suspicious patterns, URL structures, email metadata, and Android application permissions.
+
+An optional ONNX classifier interface is included in the architecture but is inactive by default.
+
+SafeNet does not claim that an AI model is responsible for a verdict when the rule-based engine is being used.
+
+For detailed information about detection categories, indicators, and limitations, refer to [MODEL_CARD.md](MODEL_CARD.md).
+
+---
+
+## Project Architecture
+
+```text
+                 ┌──────────────────────┐
+                 │      SafeNet UI      │
+                 │   Next.js + React    │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │    Input Processing  │
+                 │                      │
+                 │ Messages / URLs      │
+                 │ Emails / QR Codes    │
+                 │ Screenshots / APKs   │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │    FastAPI Backend   │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │  Detection Services  │
+                 │                      │
+                 │ Heuristic Rules      │
+                 │ URL Analysis         │
+                 │ Email Forensics      │
+                 │ APK Inspection       │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │   Risk Assessment    │
+                 │   & Classification   │
+                 └──────────┬───────────┘
+                            │
+                 ┌──────────▼───────────┐
+                 │ Incident Response    │
+                 │   & Action Guidance  │
+                 └──────────────────────┘
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Python 3.11+
+- Node.js 18+
+- npm
+- Git
+- Docker Desktop (optional)
+
+### 1. Clone the Repository
+
 ```bash
-# Create and activate virtual environment
+git clone https://github.com/Trideep091/safenet.git
+
+cd safenet
+```
+
+### 2. Configure Environment Variables
+
+Create your environment file:
+
+```bash
+cp .env.example .env
+```
+
+Update the environment variables as required.
+
+Important: Replace the example `SECRET_KEY` and `SALT_SECRET` with strong, randomly generated values before production deployment.
+
+Never commit your `.env` file or expose private credentials.
+
+### 3. Backend Setup
+
+Create a virtual environment:
+
+```bash
 python3 -m venv .venv
+```
+
+Activate it on macOS/Linux:
+
+```bash
 source .venv/bin/activate
+```
 
-# Install dependencies
+Install dependencies:
+
+```bash
 pip install -r backend/requirements.txt
+```
 
-# Run backend test suite
-PYTHONPATH=backend:. pytest backend/tests/ -v
+Start the backend server:
 
-# Run backend development server
+```bash
 PYTHONPATH=backend uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### Frontend Setup
+Backend will run at:
+
+```text
+http://localhost:8000
+```
+
+API documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+### 4. Frontend Setup
+
+Open another terminal:
+
 ```bash
 cd frontend
+```
 
-# Install dependencies
+Install dependencies:
+
+```bash
 npm install
+```
 
-# Run frontend build verification
-npm run build
+Start the development server:
 
-# Start Next.js development server
+```bash
 npm run dev
 ```
 
-### Design Rule Linter
-To verify that no em dashes, emojis, forbidden fonts, or unauthorized CSS styles exist in the codebase:
+Open:
+
+```text
+http://localhost:3000
+```
+
+Make sure the frontend API URL points to the running backend.
+
+---
+
+## Running with Docker
+
+You can start the complete application using Docker Compose.
+
+Build and run:
+
+```bash
+docker compose up --build
+```
+
+Services:
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:3000 |
+| Backend | http://localhost:8000 |
+| API Documentation | http://localhost:8000/docs |
+| Health Check | http://localhost:8000/api/health |
+
+Stop containers:
+
+```bash
+docker compose down
+```
+
+---
+
+## Testing
+
+Run backend tests:
+
+```bash
+PYTHONPATH=backend:. pytest backend/tests/ -v
+```
+
+Build the frontend:
+
+```bash
+cd frontend
+npm run build
+```
+
+Run design-rule validation from the repository root:
+
 ```bash
 python3 qa/lint_design_rules.py
 ```
 
 ---
 
-## 7. Running with Docker Compose
+## Repository Structure
 
-Run the entire application stack from a clean checkout with a single command:
-
-```bash
-docker compose up --build
+```text
+safenet/
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   └── services/
+│   │
+│   ├── tests/
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── Dockerfile
+│
+├── rules/
+│   └── actions.yaml
+│
+├── qa/
+│   ├── lint_design_rules.py
+│   └── design_checklist.md
+│
+├── .env.example
+├── docker-compose.yml
+├── MODEL_CARD.md
+└── README.md
 ```
-
-- SafeNet Web Application: http://localhost:3000
-- SafeNet Backend API: http://localhost:8000
-- API Documentation (Swagger): http://localhost:8000/docs
-- Health Check: http://localhost:8000/api/health
 
 ---
 
-## 8. License & Public Interest Notice
-SafeNet is open-source public service software developed for citizen defense against cyber fraud.
+## Privacy & Security
+
+SafeNet is designed with privacy-conscious processing in mind.
+
+- Raw message text and email content are not intended to be retained as scan history.
+- Domain indicators are protected using keyed HMAC-SHA256 hashing.
+- Uploaded APK files are inspected statically and never executed.
+- Remote email images and active content are not rendered during analysis.
+- API requests are protected with rate limiting.
+- Error responses are sanitized to avoid exposing internal stack traces.
+
+For production deployments, configure HTTPS, strong secrets, restrictive CORS policies, and appropriate database access controls.
+
+---
+
+## Important Limitations
+
+SafeNet is an assistance tool, not a guarantee of security.
+
+- A low-risk result does not guarantee that a message or file is legitimate.
+- Rule-based detection may miss newly developed scam techniques.
+- APK permissions are indicators, not definitive proof of malware.
+- OCR accuracy depends on image quality and language.
+- Always verify unexpected financial requests through official channels.
+
+If you have lost money to cyber fraud in India:
+
+**Cybercrime Helpline: 1930**
+
+**Official Portal:** https://cybercrime.gov.in/
+
+**Sanchar Saathi:** https://sancharsaathi.gov.in/
+
+---
+
+## Contributing
+
+Contributions are welcome!
+
+1. Fork this repository.
+2. Create a new feature branch.
+3. Make your changes.
+4. Add or update tests.
+5. Submit a pull request with a description of your contribution.
+
+Please use synthetic data for security tests and never commit real personal information, credentials, or unredacted incident evidence.
+
+---
+
+## License
+
+No license file is currently included in this repository. All rights are reserved unless a license is added.
+
+---
+
+<p align="center">
+  <strong>SafeNet</strong>
+  <br/>
+  Making digital spaces safer, one verification at a time.
+</p>
