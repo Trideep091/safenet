@@ -34,6 +34,13 @@ def triage_node(state: AgentState) -> Dict[str, Any]:
             task.get("status", "pending"),
             now_ts
         ))
+
+    # Also update email with category, priority, updated_at
+    cursor.execute("""
+        UPDATE emails
+        SET category = ?, priority = ?, updated_at = ?
+        WHERE id = ?
+    """, (triage_data.get("category"), triage_data.get("urgency"), now_ts, email_id))
     conn.commit()
     conn.close()
 
@@ -50,7 +57,10 @@ def triage_node(state: AgentState) -> Dict[str, Any]:
             "rationale": triage_data["rationale"],
             "summary_tldr": summary_text,
             "key_points": key_points_str,
-            "tasks_extracted": len(tasks_data)
+            "tasks_extracted": len(tasks_data),
+            "tasks": tasks_data,
+            "summary": summary_data,
+            "calendar": calendar_data
         },
         "timestamp": time.time()
     }

@@ -1,5 +1,7 @@
 import json
 import sqlite3
+import time
+import uuid
 from typing import Optional, Literal
 from fastapi import APIRouter, HTTPException, BackgroundTasks, Request
 from fastapi.responses import RedirectResponse, HTMLResponse
@@ -168,11 +170,90 @@ def handle_approval(req: ApprovalRequest):
         "send_result": resumed.get("send_result")
     }
 
+class CreateFollowupRequest(BaseModel):
+    description: str
+    due_date: Optional[str] = None
+    assignee: Optional[str] = "user"
+    email_id: Optional[str] = None
+
+class UpdateFollowupRequest(BaseModel):
+    status: Literal["pending", "in_progress", "completed"]
+
+class UpdateEmailOrganizationRequest(BaseModel):
+    category: Optional[str] = None
+    priority: Optional[int] = None
+    status: Optional[str] = None
+
 @router.get("/followups")
 def get_followups():
     """Returns tracked action items, deadlines, and overdue follow-up alerts."""
     items = followup_manager.get_tracked_followups()
     return {"followups": items, "count": len(items)}
+
+@router.post("/followups")
+def create_followup(req: CreateFollowupRequest):
+    """Creates a custom follow-up reminder or tracked obligation."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    task_id = f"task-{uuid.uuid4().hex[:8]}"
+    now_ts = time.time()
+    cursor.execute("""
+        INSERT INTO tasks (id, email_id, description, assignee, due_date, status, created_at)
+        VALUES (?, ?, ?, ?, ?, 'pending', ?)
+    """, (task_id, req.email_id or "manual", req.description, req.assignee or "user", req.due_date, now_ts))
+    conn.commit()
+    conn.close()
+    return {"success": True, "task_id": task_id, "message": "Follow-up reminder created successfully"}
+
+@router.patch("/followups/{task_id}")
+def update_followup(task_id: str, req: UpdateFollowupRequest):
+    """Updates the status of a tracked follow-up reminder."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("UPDATE tasks SET status = ? WHERE id = ?", (req.status, task_id))
+    conn.commit()
+    conn.close()
+    return {"success": True, "task_id": task_id, "status": req.status}
+
+@router.delete("/followups/{task_id}")
+def delete_followup(task_id: str):
+    """Removes a completed or obsolete follow-up reminder."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+    conn.commit()
+    conn.close()
+    return {"success": True, "task_id": task_id}
+
+@router.patch("/emails/{email_id}")
+def update_email_organization(email_id: str, req: UpdateEmailOrganizationRequest):
+    """Updates category, priority, or status to organize emails."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    updates = []
+    params = []
+    if req.category is not None:
+        updates.append("category = ?")
+        params.append(req.category)
+    if req.priority is not None:
+        updates.append("priority = ?")
+        params.append(req.priority)
+    if req.status is not None:
+        updates.append("status = ?")
+        params.append(req.status)
+    if not updates:
+        conn.close()
+        return {"success": True, "email_id": email_id}
+    
+    updates.append("updated_at = ?")
+    params.append(time.time())
+    params.append(email_id)
+    
+    query = f"UPDATE emails SET {', '.join(updates)} WHERE id = ?"
+    cursor.execute(query, tuple(params))
+    conn.commit()
+    conn.close()
+    return {"success": True, "email_id": email_id}
 
 # --- Google Workspace OAuth & Live Sync Routes ---
 

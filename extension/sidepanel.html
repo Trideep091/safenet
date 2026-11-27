@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kairo Side Panel</title>
   <style>
     :root {
@@ -34,21 +35,46 @@
       box-shadow: none !important;
     }
 
+    /* Guaranteed scrolling across all Chrome side panel containers */
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
     body {
       background: var(--bg-base);
       color: var(--text-primary);
       font-family: var(--font-sans);
-      height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
+      height: 100vh;
+      max-height: 100vh;
       font-size: 13px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Custom high-visibility scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
     /* Top Chrome Header */
-    header {
+    header.app-header {
       background: var(--bg-subtle);
       border-bottom: 1px solid var(--border);
       padding: 10px 16px;
@@ -129,17 +155,18 @@
     }
 
     /* Tab Navigation */
-    .tabs-nav {
+    nav.tabs-nav {
       display: flex;
       background: var(--bg-subtle);
       border-bottom: 1px solid var(--border);
-      padding: 0 12px;
+      padding: 0 8px;
       gap: 2px;
       flex-shrink: 0;
+      overflow-x: auto;
     }
 
     .tab-btn {
-      padding: 10px 12px;
+      padding: 10px 10px;
       font-size: 12px;
       font-weight: 500;
       color: var(--text-secondary);
@@ -149,7 +176,8 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
 
@@ -183,45 +211,92 @@
       line-height: 14px;
     }
 
-    /* Content Area */
+    /* Main Viewport Container (Guaranteed Scrollable) */
+    main.main-viewport {
+      flex: 1 1 0px;
+      min-height: 0;
+      overflow-y: auto !important;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+
     .tab-content {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
       display: none;
+      padding: 16px;
+      min-height: 100%;
     }
 
     .tab-content.active {
       display: block;
     }
 
-    /* Active Context Banner */
-    .trace-hero-header {
+    /* Feature Cards */
+    .feature-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease;
     }
 
-    .trace-title {
-      font-size: 13px;
+    .feature-card:hover {
+      border-color: var(--border-focus);
+    }
+
+    .feature-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .feature-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feature-title svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--accent);
+    }
+
+    .feature-subtitle {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    /* Active Context Banner */
+    .hero-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-subject {
+      font-size: 13.5px;
       font-weight: 600;
       color: var(--text-primary);
       margin-bottom: 4px;
       line-height: 1.4;
     }
 
-    .trace-meta {
+    .hero-meta {
       font-size: 11px;
       color: var(--text-secondary);
       font-family: var(--font-mono);
-    }
-
-    .action-row {
-      margin-top: 10px;
-      display: flex;
-      gap: 8px;
+      margin-bottom: 10px;
     }
 
     /* Buttons */
@@ -282,16 +357,147 @@
       background: var(--danger-subtle);
     }
 
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+
+    /* Badges & Tags */
+    .badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-vip {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-subtle);
+    }
+
+    .badge-urgent {
+      color: var(--danger);
+      border-color: var(--danger);
+      background: var(--danger-subtle);
+    }
+
+    .badge-high {
+      color: var(--info);
+      border-color: var(--info);
+      background: var(--info-subtle);
+    }
+
+    .badge-normal {
+      color: var(--text-secondary);
+      border-color: var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .badge-success {
+      color: var(--success);
+      border-color: var(--success);
+      background: var(--success-subtle);
+    }
+
+    /* Summary Box */
+    .summary-tldr {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      background: var(--bg-base);
+      border-radius: 4px;
+      border-left: 3px solid var(--accent);
+    }
+
+    .key-points-list {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .key-points-list li {
+      position: relative;
+      padding-left: 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .key-points-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    /* Deadlines & Tasks Items */
+    .deadline-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .deadline-desc {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .deadline-date {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+
+    /* Draft & Textarea */
+    .draft-textarea {
+      width: 100%;
+      min-height: 120px;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 10px 12px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      line-height: 1.6;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .draft-textarea:focus {
+      outline: none;
+      border-color: var(--border-focus);
+    }
+
     /* Trace Timeline */
     .timeline {
       position: relative;
-      padding-left: 20px;
+      padding-left: 18px;
+      margin-top: 10px;
     }
 
     .timeline::before {
       content: "";
       position: absolute;
-      left: 7px;
+      left: 6px;
       top: 6px;
       bottom: 6px;
       width: 1px;
@@ -300,15 +506,15 @@
 
     .trace-node {
       position: relative;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .trace-dot {
       position: absolute;
-      left: -20px;
+      left: -18px;
       top: 4px;
-      width: 13px;
-      height: 13px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background: var(--bg-base);
       border: 2px solid var(--accent);
@@ -318,171 +524,73 @@
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 12px;
-      transition: border-color 0.15s ease;
-    }
-
-    .trace-card:hover {
-      border-color: var(--border-focus);
+      padding: 10px;
     }
 
     .trace-agent {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       font-family: var(--font-mono);
       color: var(--accent);
       display: flex;
       justify-content: space-between;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
-    }
-
-    .trace-agent span {
-      color: var(--text-tertiary);
-      font-weight: 400;
     }
 
     .trace-action {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-primary);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .trace-details {
       font-size: 11.5px;
-      line-height: 1.5;
+      line-height: 1.4;
       color: var(--text-secondary);
     }
 
-    .trace-pill {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 3px;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      margin-top: 4px;
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
     }
 
-    .trace-pill.highlight {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-subtle);
-    }
-
-    .trace-pill.danger {
-      border-color: var(--danger);
-      color: var(--danger);
-      background: var(--danger-subtle);
-    }
-
-    /* Approval Card */
-    .approval-container {
+    .filter-chip {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 12px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 16px;
-    }
-
-    .approval-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-    }
-
-    .approval-title {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-
-    .score-badge {
-      background: var(--success-subtle);
-      border: 1px solid var(--success);
-      color: var(--success);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-
-    .conflict-banner {
-      background: var(--accent-subtle);
-      border: 1px solid var(--accent);
-      border-radius: 5px;
-      padding: 10px 12px;
-      margin-bottom: 14px;
-      font-size: 12px;
-      line-height: 1.4;
-      color: var(--text-primary);
-    }
-
-    .conflict-banner b {
-      color: var(--accent);
-    }
-
-    .draft-label {
-      font-size: 11px;
-      font-weight: 600;
       color: var(--text-secondary);
-      font-family: var(--font-mono);
-      text-transform: uppercase;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
     }
 
-    .draft-textarea {
-      width: 100%;
-      min-height: 140px;
-      background: var(--bg-base);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 12px;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 13px;
-      line-height: 1.6;
-      resize: vertical;
-      margin-bottom: 14px;
-      transition: border-color 0.15s ease;
+    .filter-chip.active {
+      background: var(--accent-subtle);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
     }
 
-    .draft-textarea:focus {
-      outline: none;
-      border-color: var(--border-focus);
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 10px;
-    }
-
-    /* Inbox List */
+    /* Inbox Items */
     .inbox-item {
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 12px;
+      padding: 10px 12px;
       margin-bottom: 8px;
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .inbox-item:hover {
-      border-color: var(--accent);
-      background: var(--bg-surface-hover);
-    }
-
-    .inbox-item.active {
+    .inbox-item:hover, .inbox-item.active {
       border-color: var(--accent);
       background: var(--bg-surface-hover);
     }
@@ -495,52 +603,19 @@
     }
 
     .inbox-sender {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-primary);
     }
 
-    .badge-priority {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      padding: 1px 6px;
-      border-radius: 3px;
-      border: 1px solid;
-    }
-
-    .badge-priority.vip {
-      color: var(--accent);
-      border-color: var(--accent);
-      background: var(--accent-subtle);
-    }
-
-    .badge-priority.high {
-      color: var(--info);
-      border-color: var(--info);
-      background: var(--info-subtle);
-    }
-
-    .badge-priority.digest {
-      color: var(--text-secondary);
-      border-color: var(--border);
-      background: var(--bg-subtle);
-    }
-
-    .badge-priority.spam {
-      color: var(--danger);
-      border-color: var(--danger);
-      background: var(--danger-subtle);
-    }
-
     .inbox-subject {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-primary);
       margin-bottom: 4px;
     }
 
     .inbox-snippet {
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--text-secondary);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -549,39 +624,69 @@
       line-height: 1.4;
     }
 
-    /* Tasks & Follow-ups */
-    .task-card {
-      background: var(--bg-surface);
+    /* Tasks list */
+    .task-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-base);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 12px;
+      padding: 10px 12px;
       margin-bottom: 8px;
     }
 
-    .task-card.overdue {
-      border-color: var(--danger);
-      background: var(--danger-subtle);
-    }
-
-    .task-desc {
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .task-meta {
-      font-size: 11px;
-      font-family: var(--font-mono);
-      color: var(--text-secondary);
+    .task-left {
       display: flex;
-      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .task-checkbox {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .task-text {
+      font-size: 12px;
+      color: var(--text-primary);
+    }
+
+    .task-text.completed {
+      text-decoration: line-through;
+      color: var(--text-tertiary);
+    }
+
+    .task-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Form controls */
+    .input-text {
+      width: 100%;
+      background: var(--bg-base);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 7px 10px;
+      color: var(--text-primary);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .input-text:focus {
+      outline: none;
+      border-color: var(--border-focus);
     }
   </style>
 </head>
 <body>
   <!-- Header Chrome -->
-  <header>
+  <header class="app-header">
     <div class="brand">
       <img src="icons/icon32.png" alt="Kairo">
       <div>
@@ -601,11 +706,15 @@
     </div>
   </header>
 
-  <!-- Quiet Minimalist Tab Navigation -->
+  <!-- Clean Minimalist Tab Navigation -->
   <nav class="tabs-nav">
-    <button class="tab-btn active" data-tab="trace">
+    <button class="tab-btn active" data-tab="copilot">
       <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-      <span>Live Trace</span>
+      <span>Email Copilot</span>
+    </button>
+    <button class="tab-btn" data-tab="organizer">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Follow-ups & Organizer</span>
     </button>
     <button class="tab-btn" data-tab="approval">
       <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -616,89 +725,217 @@
       <svg viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
       <span>Inbox</span>
     </button>
-    <button class="tab-btn" data-tab="followups">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      <span>Follow-ups</span>
-    </button>
   </nav>
 
-  <!-- TAB 1: LIVE AGENT TRACE -->
-  <div id="tab-trace" class="tab-content active">
-    <div class="trace-hero-header">
-      <div class="trace-title" id="active-email-subject">Select an email to analyze or sync live inbox</div>
-      <div class="trace-meta">Target: <span id="active-email-sender" style="color: var(--text-primary);">Google Workspace Connected</span></div>
-      <div class="action-row">
-        <button class="btn btn-primary" id="analyze-btn">
+  <!-- MAIN SCROLLABLE VIEWPORT -->
+  <main class="main-viewport" id="main-viewport">
+    
+    <!-- TAB 1: EMAIL COPILOT (FEATURES 1, 2, 3, 4 + DAG TRACE) -->
+    <section id="tab-copilot" class="tab-content active">
+      <!-- Active Target Email Banner -->
+      <div class="hero-banner">
+        <div class="hero-subject" id="active-email-subject">Select an email to analyze or sync live inbox</div>
+        <div class="hero-meta">Target: <span id="active-email-sender" style="color: var(--text-primary);">Google Workspace Connected</span></div>
+        <button class="btn btn-primary" id="analyze-btn" style="width: 100%;">
           <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
           Execute Multi-Agent DAG
         </button>
       </div>
-    </div>
 
-    <div class="timeline" id="timeline-container">
-      <div class="trace-node">
-        <div class="trace-dot"></div>
-        <div class="trace-card">
-          <div class="trace-agent">Supervisor (Orchestrator) <span>Ready</span></div>
-          <div class="trace-action">Select an email from the Inbox tab or open an email in Gmail, then click Execute Multi-Agent DAG.</div>
+      <!-- FEATURE 1: CLASSIFY AND PRIORITIZE EMAILS -->
+      <div class="feature-card" id="card-classification">
+        <div class="feature-card-header">
+          <div class="feature-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Classification & Priority
+          </div>
+          <div id="classification-badges" style="display: flex; gap: 6px;">
+            <span class="badge badge-normal" id="badge-category">Category: General</span>
+            <span class="badge badge-normal" id="badge-priority">Priority: Normal</span>
+          </div>
+        </div>
+        <div id="classification-rationale" style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">
+          Awaiting analysis. Click "Execute Multi-Agent DAG" to classify urgency, operational priority, and detect category.
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- TAB 2: APPROVAL GATE CARD -->
-  <div id="tab-approval" class="tab-content">
-    <div class="approval-container">
-      <div class="approval-header">
-        <div class="approval-title">Code-Enforced Human Approval</div>
-        <span class="score-badge" id="critic-score-badge" style="display: none;">Score: --</span>
+      <!-- FEATURE 2: SUMMARIZE LONG EMAIL CONVERSATIONS -->
+      <div class="feature-card" id="card-summary">
+        <div class="feature-card-header">
+          <div class="feature-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Conversation Summary
+          </div>
+          <span class="feature-subtitle">Executive TL;DR</span>
+        </div>
+        <div class="summary-tldr" id="summary-tldr-text">
+          No summary generated yet. Multi-agent summarizer will extract the core objective and takeaways here.
+        </div>
+        <ul class="key-points-list" id="summary-keypoints-list">
+          <li>Key decision items will appear as bullet points upon running analysis.</li>
+        </ul>
       </div>
 
-      <div class="conflict-banner" id="conflict-alert-box" style="display: none;"></div>
-
-      <div class="draft-label">
-        <span>Staged Executive Reply</span>
-        <span style="color: var(--accent);">2-4 Sentences · Anti-Slop</span>
+      <!-- FEATURE 3: IDENTIFY IMPORTANT DATES, TASKS AND DEADLINES -->
+      <div class="feature-card" id="card-deadlines">
+        <div class="feature-card-header">
+          <div class="feature-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Important Dates, Tasks & Deadlines
+          </div>
+          <span class="badge badge-normal" id="deadlines-count-badge">0 Obligations</span>
+        </div>
+        <div id="deadlines-list-container">
+          <div style="font-size: 12px; color: var(--text-secondary);">No deadlines or calendar commitments detected yet.</div>
+        </div>
       </div>
 
-      <textarea class="draft-textarea" id="approval-draft-input" placeholder="Awaiting multi-agent synthesis... Click 'Execute Multi-Agent DAG' to generate executive response draft."></textarea>
+      <!-- FEATURE 4: GENERATE CONTEXTUAL REPLY DRAFTS -->
+      <div class="feature-card" id="card-draft">
+        <div class="feature-card-header">
+          <div class="feature-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Contextual Reply Draft
+          </div>
+          <span class="badge badge-success" id="critic-score-badge" style="display: none;">Critic: 94/100</span>
+        </div>
+        
+        <div id="conflict-alert-box" style="display: none; background: var(--accent-subtle); border: 1px solid var(--accent); border-radius: 4px; padding: 8px 10px; margin-bottom: 10px; font-size: 11.5px; color: var(--text-primary);"></div>
 
-      <div class="btn-row">
-        <button class="btn btn-primary" id="approve-send-btn" style="flex: 2;">
-          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-          Approve & Send
+        <textarea class="draft-textarea" id="copilot-draft-input" placeholder="Awaiting multi-agent synthesis... Contextual response draft will generate here."></textarea>
+        
+        <div style="display: flex; gap: 8px;">
+          <button class="btn btn-primary" id="copilot-approve-btn" style="flex: 2;">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Approve & Send
+          </button>
+          <button class="btn btn-secondary" id="copilot-gate-view-btn" style="flex: 1;">
+            View Gate
+          </button>
+        </div>
+        <div id="copilot-status-msg" style="margin-top: 8px; font-size: 11.5px; text-align: center; display: none;"></div>
+      </div>
+
+      <!-- BONUS CHALLENGE: MULTI-AGENT DAG EXECUTION TRACE -->
+      <div class="feature-card" style="margin-bottom: 30px;">
+        <div class="feature-card-header">
+          <div class="feature-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            Multi-Agent DAG Execution Trace
+          </div>
+          <span class="feature-subtitle">LangGraph Supervisor</span>
+        </div>
+        <div class="timeline" id="timeline-container">
+          <div class="trace-node">
+            <div class="trace-dot"></div>
+            <div class="trace-card">
+              <div class="trace-agent">Supervisor (Orchestrator) <span>Ready</span></div>
+              <div class="trace-action">Select an email from Inbox or Gmail, then click Execute Multi-Agent DAG.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FOLLOW-UPS & EMAIL ORGANIZER (FEATURE 5) -->
+    <section id="tab-organizer" class="tab-content">
+      <!-- Create Custom Follow-up Reminder -->
+      <div class="feature-card">
+        <div class="feature-card-header">
+          <div class="feature-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Create Follow-up Reminder
+          </div>
+        </div>
+        <input type="text" id="new-followup-desc" class="input-text" placeholder="e.g. Follow up with Sarah regarding Q3 strategy review">
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="new-followup-due" class="input-text" placeholder="Due date / time (e.g. Friday 5:00 PM)" style="flex: 2; margin-bottom: 0;">
+          <button class="btn btn-primary btn-sm" id="add-followup-btn" style="flex: 1;">+ Add Reminder</button>
+        </div>
+      </div>
+
+      <!-- Tracked Follow-ups & Obligations -->
+      <div class="feature-card">
+        <div class="feature-card-header">
+          <div class="feature-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Active Follow-ups & Deadlines
+          </div>
+          <button class="btn btn-secondary btn-sm" id="refresh-followups-btn">Refresh</button>
+        </div>
+        <div id="followups-list-container">Loading follow-ups...</div>
+      </div>
+
+      <!-- Organize Emails by Category -->
+      <div class="feature-card">
+        <div class="feature-card-header">
+          <div class="feature-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Organize Emails by Category
+          </div>
+        </div>
+        <div class="filter-row" id="category-filters">
+          <button class="filter-chip active" data-filter="all">All</button>
+          <button class="filter-chip" data-filter="vip">VIP</button>
+          <button class="filter-chip" data-filter="action">Action Required</button>
+          <button class="filter-chip" data-filter="meeting">Meeting Requests</button>
+          <button class="filter-chip" data-filter="newsletter">Digests</button>
+        </div>
+        <div id="organized-emails-container">Loading organized emails...</div>
+      </div>
+    </section>
+
+    <!-- TAB 3: APPROVAL GATE (BONUS CHALLENGE) -->
+    <section id="tab-approval" class="tab-content">
+      <div class="feature-card">
+        <div class="feature-card-header">
+          <div class="feature-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Code-Enforced Human Approval Gate
+          </div>
+          <span class="badge badge-urgent" id="gate-token-badge">Checkpoint Paused</span>
+        </div>
+
+        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.5;">
+          LangGraph interrupt() triggered. No email can be sent without explicit human verification and signature token.
+        </div>
+
+        <div id="gate-conflict-banner" style="display: none; background: var(--accent-subtle); border: 1px solid var(--accent); border-radius: 4px; padding: 8px 10px; margin-bottom: 12px; font-size: 12px; color: var(--text-primary);"></div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 11px; font-family: var(--font-mono); color: var(--text-secondary); margin-bottom: 6px;">
+          <span>STAGED EXECUTIVE REPLY</span>
+          <span id="gate-critic-score" style="color: var(--accent);">Anti-Slop Verified</span>
+        </div>
+
+        <textarea class="draft-textarea" id="approval-draft-input" style="min-height: 160px;" placeholder="Awaiting multi-agent synthesis..."></textarea>
+
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-primary" id="approve-send-btn" style="flex: 2;">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Approve & Send
+          </button>
+          <button class="btn btn-outline-danger" id="reject-btn" style="flex: 1;">
+            Discard
+          </button>
+        </div>
+
+        <div id="approval-status-msg" style="margin-top: 10px; font-size: 11.5px; text-align: center; display: none;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: INBOX QUEUE (LIVE SYNC) -->
+    <section id="tab-inbox" class="tab-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-secondary);" id="inbox-count-label">INBOX MESSAGES</span>
+        <button id="sync-gmail-btn" class="btn btn-secondary btn-sm">
+          <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+          Sync Inbox
         </button>
-        <button class="btn btn-outline-danger" id="reject-btn" style="flex: 1;">
-          Discard
-        </button>
       </div>
+      <div id="inbox-list-container">Loading inbox...</div>
+    </section>
 
-      <div id="approval-status-msg" style="margin-top: 10px; font-size: 11.5px; text-align: center; display: none;"></div>
-    </div>
-  </div>
-
-  <!-- TAB 3: INBOX QUEUE -->
-  <div id="tab-inbox" class="tab-content">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-      <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-secondary);" id="inbox-count-label">INBOX MESSAGES</span>
-      <button id="sync-gmail-btn" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">
-        <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
-        Sync Inbox
-      </button>
-    </div>
-    <div id="inbox-list-container">Loading inbox...</div>
-  </div>
-
-  <!-- TAB 4: FOLLOW-UPS -->
-  <div id="tab-followups" class="tab-content">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-      <span style="font-size: 11px; font-family: var(--font-mono); color: var(--text-secondary);">TRACKED OBLIGATIONS</span>
-      <button id="refresh-followups-btn" class="btn btn-secondary" style="padding: 4px 8px; font-size: 11px;">
-        Refresh
-      </button>
-    </div>
-    <div id="followups-list-container">Loading follow-ups...</div>
-  </div>
+  </main>
 
   <script src="sidepanel.js"></script>
 </body>

@@ -81,6 +81,12 @@ async def event_generator(email: Dict[str, Any], thread_id: str) -> AsyncGenerat
                             yield {"event": "tool_call", "data": json.dumps(data)}
                         elif action == "critique_evaluated":
                             yield {"event": "critic_score", "data": json.dumps(data)}
+                        elif action == "classified_email":
+                            yield {"event": "classified_email", "data": json.dumps(data)}
+                            yield {
+                                "event": "agent_start",
+                                "data": json.dumps({"agent": ev.get("agent"), "action": action, "details": data})
+                            }
                         else:
                             yield {
                                 "event": "agent_start",
