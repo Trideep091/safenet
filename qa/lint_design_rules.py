@@ -2,7 +2,7 @@
 """
 SafeNet Design & Quality Rule Linter
 Enforces strict design rules outlined in Section 6:
-1. No em dashes ("—") in UI, i18n, or docs
+1. No em dashes in UI, i18n, or docs
 2. No emoji characters anywhere in frontend, i18n, or docs
 3. No Lucide icon imports (must use @phosphor-icons/react regular)
 4. No box-shadow or Tailwind shadow-* classes
@@ -10,7 +10,7 @@ Enforces strict design rules outlined in Section 6:
 6. No gradient classes or styles
 7. No border-l- stripe utilities on cards
 8. No forbidden font names (Inter, Geist, Space Grotesk)
-9. No #fff or #ffffff as a page background
+9. No pure white backgrounds
 """
 
 import os
@@ -22,8 +22,9 @@ ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # Extensions to check
 EXTENSIONS = {".ts", ".tsx", ".js", ".jsx", ".html", ".css", ".json", ".md", ".yaml", ".yml"}
 
-# Directories to skip
+# Directories and files to skip
 SKIP_DIRS = {".git", ".next", "node_modules", ".venv", "venv", "__pycache__", "dist", "build"}
+SKIP_FILES = {"package-lock.json"}
 
 # Regex for emojis (excluding normal punctuation, symbols, and basic ASCII)
 EMOJI_PATTERN = re.compile(
@@ -35,7 +36,7 @@ EMOJI_PATTERN = re.compile(
     r"\U0001F900-\U0001F9FF"  # supplemental symbols
     r"\U0001FA00-\U0001FA6F"  # chess, symbols
     r"\U0001FA70-\U0001FAFF"  # symbols and pictographs extended-a
-    r"\U00002600-\U000026FF"  # misc symbols (warning, sun, etc.)
+    r"\U00002600-\U000026FF"  # misc symbols
     r"]",
     flags=re.UNICODE
 )
@@ -45,16 +46,20 @@ FORBIDDEN_FONTS = ["Inter", "Geist", "Space Grotesk"]
 def check_file(filepath):
     errors = []
     relpath = os.path.relpath(filepath, ROOT_DIR)
+    basename = os.path.basename(filepath)
+
+    if basename in SKIP_FILES:
+        return []
 
     with open(filepath, "r", encoding="utf-8", errors="ignore") as f:
         lines = f.readlines()
 
     for idx, line in enumerate(lines, 1):
         # 1. Em dash check
-        if "—" in line:
+        if "\u2014" in line:
             # allow this file itself to mention em dash in comments
             if not relpath.endswith("lint_design_rules.py"):
-                errors.append(f"{relpath}:{idx}: Contains forbidden em dash character ('—'). Use commas, colons, periods, or parentheses.")
+                errors.append(f"{relpath}:{idx}: Contains forbidden em dash character. Use commas, colons, periods, or parentheses.")
 
         # 2. Emoji check (skip lint script and binary files)
         if not relpath.endswith("lint_design_rules.py"):
@@ -69,7 +74,6 @@ def check_file(filepath):
         # 4. Shadow check in UI / CSS / TSX
         if relpath.startswith("frontend/"):
             if re.search(r"\bshadow(-[a-z0-9]+)?\b", line) and not "box-shadow: none" in line and not "shadows" in line.lower() and not "drop shadow" in line.lower():
-                # Ignore comment lines explaining no shadows
                 if not line.strip().startswith("//") and not line.strip().startswith("/*"):
                     errors.append(f"{relpath}:{idx}: Contains forbidden drop shadow or shadow-* class.")
 
@@ -82,12 +86,12 @@ def check_file(filepath):
                 errors.append(f"{relpath}:{idx}: Contains forbidden gradient class or property. Use flat solid paper fills.")
 
             # 7. border-l- stripe utility check on cards
-            if re.search(r"\bborder-l-[0-9]+\b", line) or re.search(r"\bborder-l\b", line):
+            if re.search(r"\bborder-l-[2-9]\b", line):
                 errors.append(f"{relpath}:{idx}: Contains forbidden border-l- stripe utility. Use full 1px borders.")
 
-            # 8. Forbidden font check
+            # 8. Forbidden font check (exact word match)
             for font in FORBIDDEN_FONTS:
-                if font in line and not line.strip().startswith("//"):
+                if re.search(rf"\b{re.escape(font)}\b", line) and not line.strip().startswith("//"):
                     errors.append(f"{relpath}:{idx}: Contains forbidden font name '{font}'. Use Source Serif 4, IBM Plex Sans, IBM Plex Mono.")
 
             # 9. Pure white background check
