@@ -1,0 +1,391 @@
+# SafeNet - Action Engine Rules Matrix
+# Rules Version: v1.0.0
+# Official Indian reporting resources:
+# - National Cyber Crime Helpline: 1930 (https://cybercrime.gov.in)
+# - Sanchar Saathi Portal: https://sancharsaathi.gov.in
+# - CERT-In Incident Reporting: incident@cert-in.org.in
+
+version: "v1.0.0"
+
+actions:
+  REPORT_1930:
+    id: "REPORT_1930"
+    title: "Call Cyber Crime Helpline 1930 immediately"
+    description: "Dial 1930 without delay. The first 2 to 3 hours (the golden hour) are crucial for banks to freeze fraudulent transfers."
+    priority: 1
+    emergency: true
+    link: "tel:1930"
+
+  CALL_BANK:
+    id: "CALL_BANK"
+    title: "Contact your bank using official card or website number"
+    description: "Call your bank customer care to freeze compromised accounts, credit cards, or UPI IDs. Use only the number printed on your debit card or official banking app. Never use numbers sent in messages."
+    priority: 2
+    emergency: true
+
+  REPORT_PORTAL:
+    id: "REPORT_PORTAL"
+    title: "File an official complaint on cybercrime.gov.in"
+    description: "Submit details of the fraud, transaction IDs, phone numbers, and screenshots on the National Cyber Crime Reporting Portal."
+    priority: 3
+    emergency: false
+    link: "https://cybercrime.gov.in"
+
+  REPORT_SANCHAR_SAATHI:
+    id: "REPORT_SANCHAR_SAATHI"
+    title: "Report suspect communication on Sanchar Saathi (Chakshu)"
+    description: "Report the sender number and message on the Department of Telecommunications Chakshu facility to help disconnect scam lines."
+    priority: 4
+    emergency: false
+    link: "https://sancharsaathi.gov.in"
+
+  SAVE_EVIDENCE:
+    id: "SAVE_EVIDENCE"
+    title: "Preserve all screenshots and transaction references"
+    description: "Do not delete SMS, chat history, or payment receipts. Capture screenshots showing date, time, and full sender details."
+    priority: 5
+    emergency: false
+
+  CHANGE_PASSWORD:
+    id: "CHANGE_PASSWORD"
+    title: "Change banking, email, and UPI passwords immediately"
+    description: "Update passwords from a clean device. Ensure new passwords are strong and not reused across services."
+    priority: 6
+    emergency: false
+
+  ENABLE_2FA:
+    id: "ENABLE_2FA"
+    title: "Enable two factor authentication on primary accounts"
+    description: "Turn on two factor verification (preferably authenticator app or hardware key) for email, banking, and social accounts."
+    priority: 7
+    emergency: false
+
+  DECLINE_COLLECT_REQUEST:
+    id: "DECLINE_COLLECT_REQUEST"
+    title: "Decline the UPI collect request in your app"
+    description: "Open your UPI app and tap Decline. Never approve unexpected payment or collect requests."
+    priority: 8
+    emergency: false
+
+  NO_PIN_TO_RECEIVE:
+    id: "NO_PIN_TO_RECEIVE"
+    title: "Remember: Entering UPI PIN sends money, never receives"
+    description: "Receiving funds never requires entering a UPI PIN, password, or scanning a QR code."
+    priority: 9
+    emergency: false
+
+  NEVER_SHARE_OTP_PIN:
+    id: "NEVER_SHARE_OTP_PIN"
+    title: "Never share OTP, PIN, or CVV with anyone"
+    description: "Legitimate bank officials and government representatives will never ask for your one time password or debit card CVV."
+    priority: 10
+    emergency: false
+
+  DO_NOT_CLICK:
+    id: "DO_NOT_CLICK"
+    title: "Do not tap or open links in this message"
+    description: "Links in unsolicited messages can direct to phishing clones or download malicious payloads."
+    priority: 11
+    emergency: false
+
+  DO_NOT_REPLY:
+    id: "DO_NOT_REPLY"
+    title: "Do not reply or engage with the sender"
+    description: "Replying confirms your phone number is active and invites further targeted manipulation."
+    priority: 12
+    emergency: false
+
+  DELETE_AND_BLOCK:
+    id: "DELETE_AND_BLOCK"
+    title: "Block the sender and report message as spam"
+    description: "Use your messaging app or phone dialer to report the sender number as spam and block it."
+    priority: 13
+    emergency: false
+
+  INFORM_FAMILY:
+    id: "INFORM_FAMILY"
+    title: "Warn your family and household members"
+    description: "Scammers frequently target elder relatives with identical electricity, courier, or pension alerts. Share this warning."
+    priority: 14
+    emergency: false
+
+  VERIFY_OFFICIAL:
+    id: "VERIFY_OFFICIAL"
+    title: "Verify only through official government or bank portals"
+    description: "Type official web addresses directly into your browser. Never use contact numbers or links provided inside suspicious alerts."
+    priority: 15
+    emergency: false
+
+  EMAIL_DO_NOT_REPLY:
+    id: "EMAIL_DO_NOT_REPLY"
+    title: "Do not reply or click any email buttons"
+    description: "Phishing emails often include fake unsubscribe or verification buttons. Leave the message unopened or delete it."
+    priority: 16
+    emergency: false
+
+  EMAIL_DO_NOT_OPEN_ATTACHMENTS:
+    id: "EMAIL_DO_NOT_OPEN_ATTACHMENTS"
+    title: "Do not download or open any attachments"
+    description: "Attachments such as ZIP, HTML, or executable files can deploy malware or keystroke loggers onto your device."
+    priority: 17
+    emergency: false
+
+  EMAIL_REPORT_PHISHING_CLIENT:
+    id: "EMAIL_REPORT_PHISHING_CLIENT"
+    title: "Report phishing inside your email client"
+    description: "Select Report Phishing in Gmail, Outlook, or your webmail provider so spam filters block future attacks from this sender."
+    priority: 18
+    emergency: false
+
+  EMAIL_MARK_SPAM:
+    id: "EMAIL_MARK_SPAM"
+    title: "Mark message as spam"
+    description: "Move the email to your Spam folder to prevent automatic downloading of remote image trackers."
+    priority: 19
+    emergency: false
+
+  EMAIL_CHECK_FORWARDING_RULES:
+    id: "EMAIL_CHECK_FORWARDING_RULES"
+    title: "Inspect email account forwarding rules and filters"
+    description: "Attackers often configure silent forwarding rules to copy financial statements or password reset tokens. Verify your mail settings."
+    priority: 20
+    emergency: false
+
+  EMAIL_REPORT_CERT_IN:
+    id: "EMAIL_REPORT_CERT_IN"
+    title: "Forward phishing sample to CERT-In (incident@cert-in.org.in)"
+    description: "Forward suspicious banking or government phishing emails to the Indian Computer Emergency Response Team at incident@cert-in.org.in."
+    priority: 21
+    emergency: false
+    link: "mailto:incident@cert-in.org.in"
+
+  UNINSTALL_MALICIOUS_APP:
+    id: "UNINSTALL_MALICIOUS_APP"
+    title: "Uninstall suspicious APK application immediately"
+    description: "Go to Android Settings, Apps, find the suspect application, revoke device admin and accessibility permissions, then uninstall."
+    priority: 22
+    emergency: true
+
+  DISCONNECT_DEVICE_INTERNET:
+    id: "DISCONNECT_DEVICE_INTERNET"
+    title: "Turn off mobile data and Wi-Fi to stop remote access"
+    description: "Switch your device to Airplane Mode if an unauthorized application was granted screen overlay or accessibility access."
+    priority: 23
+    emergency: true
+
+categories:
+  UPI_COLLECT_FRAUD:
+    low:
+      not_acted: [NO_PIN_TO_RECEIVE, NEVER_SHARE_OTP_PIN]
+      clicked:   [DECLINE_COLLECT_REQUEST, NEVER_SHARE_OTP_PIN]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE]
+    medium:
+      not_acted: [DECLINE_COLLECT_REQUEST, NO_PIN_TO_RECEIVE, NEVER_SHARE_OTP_PIN]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    high:
+      not_acted: [DECLINE_COLLECT_REQUEST, NO_PIN_TO_RECEIVE, NEVER_SHARE_OTP_PIN, DELETE_AND_BLOCK, INFORM_FAMILY]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    critical:
+      not_acted: [DECLINE_COLLECT_REQUEST, NO_PIN_TO_RECEIVE, NEVER_SHARE_OTP_PIN, DELETE_AND_BLOCK, REPORT_SANCHAR_SAATHI]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_1930, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+
+  FAKE_KYC:
+    low:
+      not_acted: [VERIFY_OFFICIAL, DO_NOT_CLICK]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE]
+    medium:
+      not_acted: [DO_NOT_CLICK, NEVER_SHARE_OTP_PIN, VERIFY_OFFICIAL]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    high:
+      not_acted: [DO_NOT_CLICK, NEVER_SHARE_OTP_PIN, DELETE_AND_BLOCK, INFORM_FAMILY, REPORT_SANCHAR_SAATHI]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    critical:
+      not_acted: [DO_NOT_CLICK, NEVER_SHARE_OTP_PIN, DELETE_AND_BLOCK, REPORT_SANCHAR_SAATHI]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_1930, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+
+  FAKE_BANK_LINK:
+    low:
+      not_acted: [VERIFY_OFFICIAL, DO_NOT_CLICK]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE]
+    medium:
+      not_acted: [DO_NOT_CLICK, VERIFY_OFFICIAL, NEVER_SHARE_OTP_PIN]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    high:
+      not_acted: [DO_NOT_CLICK, NEVER_SHARE_OTP_PIN, DELETE_AND_BLOCK, CALL_BANK, INFORM_FAMILY]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    critical:
+      not_acted: [DO_NOT_CLICK, NEVER_SHARE_OTP_PIN, DELETE_AND_BLOCK, CALL_BANK, REPORT_PORTAL]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_1930, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+
+  PARCEL_DELIVERY:
+    low:
+      not_acted: [VERIFY_OFFICIAL, DO_NOT_CLICK]
+      clicked:   [DO_NOT_REPLY, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE]
+    medium:
+      not_acted: [DO_NOT_CLICK, DO_NOT_REPLY, VERIFY_OFFICIAL]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    high:
+      not_acted: [DO_NOT_CLICK, DO_NOT_REPLY, DELETE_AND_BLOCK, INFORM_FAMILY]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    critical:
+      not_acted: [DO_NOT_CLICK, DO_NOT_REPLY, DELETE_AND_BLOCK, REPORT_SANCHAR_SAATHI]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_1930, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+
+  ELECTRICITY_BILL:
+    low:
+      not_acted: [VERIFY_OFFICIAL, DO_NOT_CLICK]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE]
+    medium:
+      not_acted: [DO_NOT_CLICK, VERIFY_OFFICIAL, NEVER_SHARE_OTP_PIN]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    high:
+      not_acted: [DO_NOT_CLICK, VERIFY_OFFICIAL, DELETE_AND_BLOCK, INFORM_FAMILY]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    critical:
+      not_acted: [DO_NOT_CLICK, VERIFY_OFFICIAL, DELETE_AND_BLOCK, REPORT_SANCHAR_SAATHI]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_1930, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+
+  LOTTERY_PRIZE:
+    low:
+      not_acted: [DO_NOT_REPLY, DO_NOT_CLICK]
+      clicked:   [DO_NOT_REPLY, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE]
+    medium:
+      not_acted: [DO_NOT_CLICK, DO_NOT_REPLY, DELETE_AND_BLOCK]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    high:
+      not_acted: [DO_NOT_CLICK, DO_NOT_REPLY, DELETE_AND_BLOCK, INFORM_FAMILY]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    critical:
+      not_acted: [DO_NOT_CLICK, DO_NOT_REPLY, DELETE_AND_BLOCK, REPORT_SANCHAR_SAATHI]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE, REPORT_1930, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+
+  JOB_SCAM:
+    low:
+      not_acted: [VERIFY_OFFICIAL, DO_NOT_REPLY]
+      clicked:   [DO_NOT_REPLY, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE]
+    medium:
+      not_acted: [DO_NOT_REPLY, NEVER_SHARE_OTP_PIN, VERIFY_OFFICIAL]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    high:
+      not_acted: [DO_NOT_CLICK, DO_NOT_REPLY, DELETE_AND_BLOCK, INFORM_FAMILY]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    critical:
+      not_acted: [DO_NOT_CLICK, DO_NOT_REPLY, DELETE_AND_BLOCK, REPORT_SANCHAR_SAATHI]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE, REPORT_1930, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+
+  MALICIOUS_QR:
+    low:
+      not_acted: [NO_PIN_TO_RECEIVE, DO_NOT_CLICK]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE]
+    medium:
+      not_acted: [NO_PIN_TO_RECEIVE, NEVER_SHARE_OTP_PIN, DO_NOT_CLICK]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    high:
+      not_acted: [NO_PIN_TO_RECEIVE, NEVER_SHARE_OTP_PIN, DELETE_AND_BLOCK, INFORM_FAMILY]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    critical:
+      not_acted: [NO_PIN_TO_RECEIVE, NEVER_SHARE_OTP_PIN, DELETE_AND_BLOCK, REPORT_SANCHAR_SAATHI]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_1930, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+
+  EMAIL_PHISHING:
+    low:
+      not_acted: [EMAIL_DO_NOT_REPLY, EMAIL_DO_NOT_OPEN_ATTACHMENTS, EMAIL_MARK_SPAM]
+      clicked:   [CHANGE_PASSWORD, ENABLE_2FA, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE]
+    medium:
+      not_acted: [EMAIL_DO_NOT_REPLY, EMAIL_DO_NOT_OPEN_ATTACHMENTS, EMAIL_REPORT_PHISHING_CLIENT, EMAIL_MARK_SPAM]
+      clicked:   [CHANGE_PASSWORD, ENABLE_2FA, EMAIL_CHECK_FORWARDING_RULES, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_PORTAL]
+    high:
+      not_acted: [EMAIL_DO_NOT_REPLY, EMAIL_DO_NOT_OPEN_ATTACHMENTS, EMAIL_REPORT_PHISHING_CLIENT, EMAIL_REPORT_CERT_IN, INFORM_FAMILY]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, ENABLE_2FA, EMAIL_CHECK_FORWARDING_RULES, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_PORTAL]
+    critical:
+      not_acted: [EMAIL_DO_NOT_REPLY, EMAIL_DO_NOT_OPEN_ATTACHMENTS, EMAIL_REPORT_PHISHING_CLIENT, EMAIL_REPORT_CERT_IN, REPORT_PORTAL]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, ENABLE_2FA, EMAIL_CHECK_FORWARDING_RULES, REPORT_1930, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_PORTAL]
+
+  DIGITAL_ARREST:
+    low:
+      not_acted: [VERIFY_OFFICIAL, DO_NOT_REPLY]
+      clicked:   [DO_NOT_REPLY, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE]
+    medium:
+      not_acted: [DO_NOT_REPLY, DO_NOT_CLICK, VERIFY_OFFICIAL]
+      clicked:   [SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    high:
+      not_acted: [DO_NOT_REPLY, DELETE_AND_BLOCK, REPORT_SANCHAR_SAATHI, INFORM_FAMILY]
+      clicked:   [SAVE_EVIDENCE, REPORT_1930, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    critical:
+      not_acted: [DO_NOT_REPLY, DELETE_AND_BLOCK, REPORT_1930, REPORT_SANCHAR_SAATHI, INFORM_FAMILY]
+      clicked:   [SAVE_EVIDENCE, REPORT_1930, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+
+  PREDATORY_LOAN_APK:
+    low:
+      not_acted: [DO_NOT_CLICK, VERIFY_OFFICIAL]
+      clicked:   [UNINSTALL_MALICIOUS_APP, DISCONNECT_DEVICE_INTERNET]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE]
+    medium:
+      not_acted: [DO_NOT_CLICK, VERIFY_OFFICIAL, DELETE_AND_BLOCK]
+      clicked:   [UNINSTALL_MALICIOUS_APP, DISCONNECT_DEVICE_INTERNET, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    high:
+      not_acted: [DO_NOT_CLICK, DELETE_AND_BLOCK, REPORT_SANCHAR_SAATHI, INFORM_FAMILY]
+      clicked:   [UNINSTALL_MALICIOUS_APP, DISCONNECT_DEVICE_INTERNET, CHANGE_PASSWORD, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    critical:
+      not_acted: [DO_NOT_CLICK, DELETE_AND_BLOCK, REPORT_SANCHAR_SAATHI]
+      clicked:   [UNINSTALL_MALICIOUS_APP, DISCONNECT_DEVICE_INTERNET, CHANGE_PASSWORD, REPORT_1930, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+
+  OTHER:
+    low:
+      not_acted: [VERIFY_OFFICIAL, DO_NOT_CLICK]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE]
+    medium:
+      not_acted: [DO_NOT_CLICK, NEVER_SHARE_OTP_PIN, VERIFY_OFFICIAL]
+      clicked:   [CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    high:
+      not_acted: [DO_NOT_CLICK, NEVER_SHARE_OTP_PIN, DELETE_AND_BLOCK, INFORM_FAMILY]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
+    critical:
+      not_acted: [DO_NOT_CLICK, NEVER_SHARE_OTP_PIN, DELETE_AND_BLOCK, REPORT_SANCHAR_SAATHI]
+      clicked:   [CALL_BANK, CHANGE_PASSWORD, SAVE_EVIDENCE, REPORT_1930, REPORT_PORTAL]
+      paid:      [REPORT_1930, CALL_BANK, SAVE_EVIDENCE, REPORT_PORTAL]
