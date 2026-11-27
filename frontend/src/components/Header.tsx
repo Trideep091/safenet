@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ShieldCheck, PhoneCall, ChartLineUp, Info, Globe } from "@phosphor-icons/react";
 import { LanguageCode } from "@/types";
 import { translations } from "@/lib/i18n";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 interface HeaderProps {
   currentLang: LanguageCode;
@@ -23,7 +24,7 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, onLanguageChange })
   ];
 
   return (
-    <header className="border-b border-[#D8D2C5] bg-[#FAF8F5]">
+    <header className="border-b border-[#D8D2C5] dark:border-[#36332E] bg-[#FAF8F5] dark:bg-[#201E1B] transition-colors duration-150">
       {/* Emergency Helpline Banner */}
       <div className="bg-[#1F4D3A] text-[#FAF8F5] px-4 py-2 text-xs font-mono flex items-center justify-between border-b border-[#16392B]">
         <div className="flex items-center gap-2">
@@ -43,7 +44,7 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, onLanguageChange })
 
       {/* Main Navigation Bar */}
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2.5 text-[#1C1B18]">
+        <Link href="/" className="flex items-center gap-2.5 text-[#1C1B18] dark:text-[#EDE8DF]">
           <div className="w-8 h-8 rounded-sm bg-[#1F4D3A] text-[#FAF8F5] flex items-center justify-center">
             <ShieldCheck size={20} />
           </div>
@@ -51,47 +52,50 @@ export const Header: React.FC<HeaderProps> = ({ currentLang, onLanguageChange })
             <span className="font-serif text-xl font-bold tracking-tight block leading-tight">
               {t.siteTitle}
             </span>
-            <span className="text-[11px] font-mono text-[#5C5952] block leading-tight">
+            <span className="text-[11px] font-mono text-[#5C5952] dark:text-[#9E988D] block leading-tight">
               PUBLIC CYBER SAFETY ENGINE
             </span>
           </div>
         </Link>
 
-        <div className="flex items-center gap-4">
-          <nav className="hidden md:flex items-center gap-5 text-sm font-sans font-medium text-[#5C5952]">
+        <div className="flex items-center gap-3">
+          <nav className="hidden md:flex items-center gap-5 text-sm font-sans font-medium text-[#5C5952] dark:text-[#9E988D]">
             <Link
               href="/"
-              className="hover:text-[#1C1B18] transition-colors duration-150"
+              className="hover:text-[#1C1B18] dark:hover:text-[#EDE8DF] transition-colors duration-150"
             >
               {t.navCheck}
             </Link>
             <Link
               href="/stats"
-              className="flex items-center gap-1.5 hover:text-[#1C1B18] transition-colors duration-150"
+              className="flex items-center gap-1.5 hover:text-[#1C1B18] dark:hover:text-[#EDE8DF] transition-colors duration-150"
             >
               <ChartLineUp size={16} />
               {t.navStats}
             </Link>
             <Link
               href="/about"
-              className="flex items-center gap-1.5 hover:text-[#1C1B18] transition-colors duration-150"
+              className="flex items-center gap-1.5 hover:text-[#1C1B18] dark:hover:text-[#EDE8DF] transition-colors duration-150"
             >
               <Info size={16} />
               {t.navAbout}
             </Link>
           </nav>
 
+          {/* Theme Toggle (Dark / Light) */}
+          <ThemeToggle />
+
           {/* Language Selector */}
-          <div className="flex items-center gap-1.5 border border-[#D8D2C5] rounded-sm px-2 py-1 bg-[#F3EFE6]">
-            <Globe size={14} className="text-[#5C5952]" />
+          <div className="flex items-center gap-1.5 border border-[#D8D2C5] dark:border-[#36332E] rounded-sm px-2 py-1 bg-[#F3EFE6] dark:bg-[#181715]">
+            <Globe size={14} className="text-[#5C5952] dark:text-[#9E988D]" />
             <select
               value={currentLang}
               onChange={(e) => onLanguageChange(e.target.value as LanguageCode)}
               aria-label="Select interface language"
-              className="bg-transparent text-xs font-sans font-medium text-[#1C1B18] focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs font-sans font-medium text-[#1C1B18] dark:text-[#EDE8DF] focus:outline-none cursor-pointer"
             >
               {languages.map((l) => (
-                <option key={l.code} value={l.code}>
+                <option key={l.code} value={l.code} className="dark:bg-[#181715] dark:text-[#EDE8DF]">
                   {l.label}
                 </option>
               ))}

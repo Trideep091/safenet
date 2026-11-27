@@ -255,7 +255,7 @@ export default function HomePage() {
         );
       }
     } catch {
-      // Keep UI responsive even if network fails
+      // Keep UI responsive
     }
   };
 
@@ -275,19 +275,19 @@ export default function HomePage() {
       <main className="max-w-4xl mx-auto px-4 py-8 grow">
         {/* Editorial Subtitle */}
         <div className="mb-6">
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1B18] tracking-tight">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-[#1C1B18] dark:text-[#EDE8DF] tracking-tight">
             Check suspicious communications before taking action
           </h1>
-          <p className="text-sm text-[#5C5952] mt-1.5 leading-relaxed">
+          <p className="text-sm text-[#5C5952] dark:text-[#9E988D] mt-1.5 leading-relaxed">
             SafeNet combines heuristic threat pattern matching with official Indian incident guidance.
             Free public service with zero pricing, no user tracking, and no saved personal data.
           </p>
         </div>
 
         {/* The Working Tool Component */}
-        <div className="border border-[#D8D2C5] bg-[#FAF8F5] rounded-sm p-5 mb-8">
+        <div className="border border-[#D8D2C5] dark:border-[#36332E] bg-[#FAF8F5] dark:bg-[#201E1B] rounded-sm p-5 mb-8 transition-colors duration-150">
           {/* Tab Navigation */}
-          <div className="flex border-b border-[#D8D2C5] gap-1 overflow-x-auto pb-px mb-5">
+          <div className="flex border-b border-[#D8D2C5] dark:border-[#36332E] gap-1 overflow-x-auto pb-px mb-5">
             {tabs.map((tab) => {
               const TabIcon = tab.Icon;
               const isActive = activeTab === tab.id;
@@ -301,8 +301,8 @@ export default function HomePage() {
                   }}
                   className={`flex items-center gap-1.5 px-3.5 py-2 text-xs font-sans rounded-t-sm border border-b-0 transition-colors whitespace-nowrap ${
                     isActive
-                      ? "bg-[#FAF8F5] text-[#1F4D3A] font-bold border-[#D8D2C5] border-b-transparent -mb-px"
-                      : "bg-[#F3EFE6] text-[#5C5952] border-transparent hover:text-[#1C1B18]"
+                      ? "bg-[#FAF8F5] dark:bg-[#201E1B] text-[#1F4D3A] dark:text-[#4ADE80] font-bold border-[#D8D2C5] dark:border-[#36332E] border-b-transparent -mb-px"
+                      : "bg-[#F3EFE6] dark:bg-[#181715] text-[#5C5952] dark:text-[#9E988D] border-transparent hover:text-[#1C1B18] dark:hover:text-[#EDE8DF]"
                   }`}
                 >
                   <TabIcon size={16} />
@@ -377,22 +377,22 @@ export default function HomePage() {
           )}
 
           {apiError && (
-            <div className="border border-[#B04A12] bg-[#FDF2F2] p-3 text-xs text-[#B04A12] rounded-sm mt-4">
+            <div className="border border-[#B04A12] bg-[#FDF2F2] dark:bg-[#341810] p-3 text-xs text-[#B04A12] dark:text-[#F87171] rounded-sm mt-4">
               {apiError}
             </div>
           )}
 
-          {/* Submit Action (for text, email paste, url, qr, screenshot) */}
+          {/* Submit Action */}
           {activeTab !== "apk" && (
-            <div className="mt-5 pt-4 border-t border-[#E3DDCF] flex items-center justify-between">
-              <span className="text-[11px] font-mono text-[#8C877D]">
+            <div className="mt-5 pt-4 border-t border-[#E3DDCF] dark:border-[#2E2B26] flex items-center justify-between">
+              <span className="text-[11px] font-mono text-[#8C877D] dark:text-[#7A756B]">
                 ENGINE: Heuristic Baseline Rules (v1.0.0)
               </span>
               <button
                 type="button"
                 onClick={runAnalysis}
                 disabled={isLoading}
-                className="bg-[#1F4D3A] hover:bg-[#16392B] text-[#FAF8F5] text-xs font-semibold px-5 py-2.5 rounded-sm flex items-center gap-2 transition-colors duration-150 disabled:opacity-50"
+                className="bg-[#1F4D3A] hover:bg-[#16392B] dark:bg-[#2B6A50] dark:hover:bg-[#388466] text-[#FAF8F5] text-xs font-semibold px-5 py-2.5 rounded-sm flex items-center gap-2 transition-colors duration-150 disabled:opacity-50"
               >
                 {isLoading ? (
                   <>
@@ -430,50 +430,50 @@ export default function HomePage() {
         )}
 
         {/* Editorial Content Stack */}
-        <div className="space-y-10 mt-12 pt-8 border-t border-[#D8D2C5]">
+        <div className="space-y-10 mt-12 pt-8 border-t border-[#D8D2C5] dark:border-[#36332E]">
           {/* Section 1: How a check works */}
           <section>
-            <h2 className="font-serif text-xl font-bold text-[#1C1B18] mb-4">
+            <h2 className="font-serif text-xl font-bold text-[#1C1B18] dark:text-[#EDE8DF] mb-4">
               {t.howItWorksTitle}
             </h2>
             <div className="space-y-3">
-              <div className="border border-[#D8D2C5] bg-[#FAF8F5] p-4 rounded-sm flex items-start gap-3">
-                <span className="font-mono text-xs font-bold bg-[#EAE5DA] text-[#1C1B18] w-6 h-6 rounded-sm flex items-center justify-center shrink-0">
+              <div className="border border-[#D8D2C5] dark:border-[#36332E] bg-[#FAF8F5] dark:bg-[#201E1B] p-4 rounded-sm flex items-start gap-3">
+                <span className="font-mono text-xs font-bold bg-[#EAE5DA] dark:bg-[#2C2925] text-[#1C1B18] dark:text-[#EDE8DF] w-6 h-6 rounded-sm flex items-center justify-center shrink-0">
                   1
                 </span>
                 <div>
-                  <h3 className="font-serif font-bold text-sm text-[#1C1B18]">
+                  <h3 className="font-serif font-bold text-sm text-[#1C1B18] dark:text-[#EDE8DF]">
                     Pattern & Keyword Analysis
                   </h3>
-                  <p className="text-xs text-[#5C5952] mt-0.5 leading-relaxed">
+                  <p className="text-xs text-[#5C5952] dark:text-[#9E988D] mt-0.5 leading-relaxed">
                     The input is matched against verified Indian scam templates: fake electricity disconnection alerts, fraudulent KYC warnings, fake UPI collect cashback schemes, digital arrest impersonation, courier redelivery fees, and fake job tasks.
                   </p>
                 </div>
               </div>
 
-              <div className="border border-[#D8D2C5] bg-[#FAF8F5] p-4 rounded-sm flex items-start gap-3">
-                <span className="font-mono text-xs font-bold bg-[#EAE5DA] text-[#1C1B18] w-6 h-6 rounded-sm flex items-center justify-center shrink-0">
+              <div className="border border-[#D8D2C5] dark:border-[#36332E] bg-[#FAF8F5] dark:bg-[#201E1B] p-4 rounded-sm flex items-start gap-3">
+                <span className="font-mono text-xs font-bold bg-[#EAE5DA] dark:bg-[#2C2925] text-[#1C1B18] dark:text-[#EDE8DF] w-6 h-6 rounded-sm flex items-center justify-center shrink-0">
                   2
                 </span>
                 <div>
-                  <h3 className="font-serif font-bold text-sm text-[#1C1B18]">
+                  <h3 className="font-serif font-bold text-sm text-[#1C1B18] dark:text-[#EDE8DF]">
                     Domain & Header Forensics
                   </h3>
-                  <p className="text-xs text-[#5C5952] mt-0.5 leading-relaxed">
+                  <p className="text-xs text-[#5C5952] dark:text-[#9E988D] mt-0.5 leading-relaxed">
                     Extracted links are checked for punycode homographs, deceptive subdomains, URL shorteners, and suspicious TLDs. For emails, SafeNet detects display-name spoofing, sender and reply-to mismatches, freemail bank impersonation, and HTML hyperlink discrepancies.
                   </p>
                 </div>
               </div>
 
-              <div className="border border-[#D8D2C5] bg-[#FAF8F5] p-4 rounded-sm flex items-start gap-3">
-                <span className="font-mono text-xs font-bold bg-[#EAE5DA] text-[#1C1B18] w-6 h-6 rounded-sm flex items-center justify-center shrink-0">
+              <div className="border border-[#D8D2C5] dark:border-[#36332E] bg-[#FAF8F5] dark:bg-[#201E1B] p-4 rounded-sm flex items-start gap-3">
+                <span className="font-mono text-xs font-bold bg-[#EAE5DA] dark:bg-[#2C2925] text-[#1C1B18] dark:text-[#EDE8DF] w-6 h-6 rounded-sm flex items-center justify-center shrink-0">
                   3
                 </span>
                 <div>
-                  <h3 className="font-serif font-bold text-sm text-[#1C1B18]">
+                  <h3 className="font-serif font-bold text-sm text-[#1C1B18] dark:text-[#EDE8DF]">
                     Privacy-Preserving Action Mapping
                   </h3>
-                  <p className="text-xs text-[#5C5952] mt-0.5 leading-relaxed">
+                  <p className="text-xs text-[#5C5952] dark:text-[#9E988D] mt-0.5 leading-relaxed">
                     SafeNet never stores the raw message text or addresses. The action engine maps identified threat indicators to step-by-step guidance based on whether you haven&apos;t acted, clicked a link, or transferred funds.
                   </p>
                 </div>
@@ -483,49 +483,49 @@ export default function HomePage() {
 
           {/* Section 2: What to do if you already acted */}
           <section>
-            <h2 className="font-serif text-xl font-bold text-[#1C1B18] mb-4">
+            <h2 className="font-serif text-xl font-bold text-[#1C1B18] dark:text-[#EDE8DF] mb-4">
               {t.whatToDoIfActedTitle}
             </h2>
-            <div className="border border-[#D8D2C5] rounded-sm overflow-hidden bg-[#FAF8F5]">
+            <div className="border border-[#D8D2C5] dark:border-[#36332E] rounded-sm overflow-hidden bg-[#FAF8F5] dark:bg-[#201E1B]">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-[#EAE5DA] border-b border-[#D8D2C5] text-[#1C1B18] font-serif font-bold">
+                  <tr className="bg-[#EAE5DA] dark:bg-[#2C2925] border-b border-[#D8D2C5] dark:border-[#36332E] text-[#1C1B18] dark:text-[#EDE8DF] font-serif font-bold">
                     <th className="p-3 w-1/4">User Status</th>
                     <th className="p-3 w-1/4">Urgency</th>
                     <th className="p-3 w-1/2">Immediate Corrective Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E3DDCF]">
+                <tbody className="divide-y divide-[#E3DDCF] dark:divide-[#2E2B26]">
                   <tr>
-                    <td className="p-3 font-semibold text-[#1C1B18]">
+                    <td className="p-3 font-semibold text-[#1C1B18] dark:text-[#EDE8DF]">
                       I have not acted
                     </td>
-                    <td className="p-3 font-mono text-[#2F6B4F] font-bold">
+                    <td className="p-3 font-mono text-[#2F6B4F] dark:text-[#4ADE80] font-bold">
                       Preventative
                     </td>
-                    <td className="p-3 text-[#5C5952] leading-relaxed">
+                    <td className="p-3 text-[#5C5952] dark:text-[#9E988D] leading-relaxed">
                       Do not click links. Do not call the telephone number sent in the message. Report the sender number on Sanchar Saathi (Chakshu) to help disconnect scam lines.
                     </td>
                   </tr>
                   <tr>
-                    <td className="p-3 font-semibold text-[#1C1B18]">
+                    <td className="p-3 font-semibold text-[#1C1B18] dark:text-[#EDE8DF]">
                       I clicked or entered details
                     </td>
-                    <td className="p-3 font-mono text-[#B04A12] font-bold">
+                    <td className="p-3 font-mono text-[#B04A12] dark:text-[#FB923C] font-bold">
                       High (Urgent)
                     </td>
-                    <td className="p-3 text-[#5C5952] leading-relaxed">
+                    <td className="p-3 text-[#5C5952] dark:text-[#9E988D] leading-relaxed">
                       Immediately change netbanking passwords, reset UPI PIN, and call your bank to freeze netbanking access. If credentials were entered on a fake site, monitor SMS alerts for unauthorized OTP requests.
                     </td>
                   </tr>
                   <tr>
-                    <td className="p-3 font-semibold text-[#1C1B18]">
+                    <td className="p-3 font-semibold text-[#1C1B18] dark:text-[#EDE8DF]">
                       I transferred money
                     </td>
-                    <td className="p-3 font-mono text-[#8E1B1B] font-bold">
+                    <td className="p-3 font-mono text-[#8E1B1B] dark:text-[#F87171] font-bold">
                       Critical (Golden Hour)
                     </td>
-                    <td className="p-3 text-[#5C5952] leading-relaxed">
+                    <td className="p-3 text-[#5C5952] dark:text-[#9E988D] leading-relaxed">
                       Dial 1930 immediately. Contact your bank customer service to initiate transaction recall. File a formal complaint on cybercrime.gov.in with transaction reference numbers (UTR/RRN).
                     </td>
                   </tr>
@@ -535,11 +535,11 @@ export default function HomePage() {
           </section>
 
           {/* Section 3: Known limits */}
-          <section className="border border-[#D8D2C5] bg-[#FAF8F5] p-5 rounded-sm">
-            <h2 className="font-serif text-lg font-bold text-[#1C1B18] mb-2">
+          <section className="border border-[#D8D2C5] dark:border-[#36332E] bg-[#FAF8F5] dark:bg-[#201E1B] p-5 rounded-sm">
+            <h2 className="font-serif text-lg font-bold text-[#1C1B18] dark:text-[#EDE8DF] mb-2">
               {t.knownLimitsTitle}
             </h2>
-            <div className="text-xs text-[#5C5952] space-y-2 leading-relaxed">
+            <div className="text-xs text-[#5C5952] dark:text-[#9E988D] space-y-2 leading-relaxed">
               <p>
                 SafeNet is an automated, rules-based threat scanner designed to catch recognized patterns of Indian cyber fraud. It is not an official government agency and cannot recover stolen money directly.
               </p>

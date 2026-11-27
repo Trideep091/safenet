@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -13,9 +14,15 @@ const config: Config = {
         "paper-light": "#FAF8F5",
         "paper-card": "#EAE5DA",
         "paper-dark": "#E3DDCF",
+        "paper-night": "#181715",
+        "paper-night-card": "#201E1B",
+        "paper-night-border": "#36332E",
+        "paper-night-subtle": "#2A2723",
         ink: "#1C1B18",
         "ink-muted": "#5C5952",
         "ink-light": "#8C877D",
+        "ink-night": "#EDE8DF",
+        "ink-night-muted": "#9E988D",
         forest: "#1F4D3A",
         "forest-dark": "#16392B",
         "forest-light": "#2B6A50",
