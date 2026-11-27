@@ -73,7 +73,7 @@ async function checkGoogleAuthStatus() {
     if (!res.ok) return;
     const data = await res.json();
     if (data.authenticated && data.email) {
-      btnText.innerText = `🟢 ${data.email.split('@')[0]}`;
+      btnText.innerText = data.email.split('@')[0];
       btnText.title = `Connected as ${data.email}`;
 
       // Auto-sync inbox in background to populate real emails
@@ -86,11 +86,11 @@ async function checkGoogleAuthStatus() {
         })
         .catch(() => {});
     } else {
-      btnText.innerText = "🔑 Connect Google";
-      btnText.title = "Click to authenticate your Google Account for live Gmail & Calendar";
+      btnText.innerText = "Connect Google";
+      btnText.title = "Authenticate Google Workspace Account for live Gmail & Calendar";
     }
   } catch (e) {
-    btnText.innerText = "🔑 Connect Google";
+    btnText.innerText = "Connect Google";
   }
 }
 
@@ -356,10 +356,10 @@ async function loadInboxQueue() {
       item.className = `inbox-item ${isSelected ? 'active' : ''}`;
       
       let priorityBadge = "";
-      if (email.priority >= 5) priorityBadge = `<span style="color: #f59e0b; font-size: 11px; font-weight: 700;">VIP 🔥</span>`;
-      else if (email.priority >= 4) priorityBadge = `<span style="color: #38bdf8; font-size: 11px; font-weight: 700;">High ⚡</span>`;
-      else if (email.category === "Newsletter") priorityBadge = `<span style="color: #94a3b8; font-size: 11px;">Digest 📰</span>`;
-      else if (email.category === "Spam") priorityBadge = `<span style="color: #ef4444; font-size: 11px;">Spam 🚫</span>`;
+      if (email.priority >= 5) priorityBadge = `<span class="badge-priority vip">VIP</span>`;
+      else if (email.priority >= 4) priorityBadge = `<span class="badge-priority high">High</span>`;
+      else if (email.category === "Newsletter") priorityBadge = `<span class="badge-priority digest">Digest</span>`;
+      else if (email.category === "Spam") priorityBadge = `<span class="badge-priority spam">Spam</span>`;
 
       item.innerHTML = `
         <div class="inbox-top">
@@ -435,7 +435,7 @@ if (googleAuthBtn) {
 const syncGmailBtn = document.getElementById("sync-gmail-btn");
 if (syncGmailBtn) {
   syncGmailBtn.addEventListener("click", async () => {
-    syncGmailBtn.innerText = "⏳ Syncing...";
+    syncGmailBtn.innerText = "Syncing...";
     try {
       const res = await fetch(`${activeBackendUrl}/api/gmail/sync`, { method: "POST" });
       const data = await res.json();
@@ -448,7 +448,7 @@ if (syncGmailBtn) {
     } catch (e) {
       alert("Failed to connect to backend server.");
     } finally {
-      syncGmailBtn.innerText = "🔄 Sync Live Gmail";
+      syncGmailBtn.innerText = "Sync Inbox";
     }
   });
 }

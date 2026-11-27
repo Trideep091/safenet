@@ -5,131 +5,188 @@
   <title>Kairo — Assistant Settings</title>
   <style>
     :root {
-      --bg-dark: #071a1b;
-      --bg-panel: #0d282a;
-      --bg-card: #113437;
-      --border: #1a4448;
-      --text-silver: #cbd5e1;
-      --text-muted: #849ca0;
-      --accent-gold: #f59e0b;
-      --accent-glow: rgba(245, 158, 11, 0.25);
-      --success: #10b981;
-      --danger: #ef4444;
+      --bg-base: #090d0f;
+      --bg-subtle: #0f1517;
+      --bg-surface: #141c1f;
+      --bg-surface-hover: #1a2529;
+      --border: #1f2b30;
+      --border-focus: #c59b27;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-tertiary: #64748b;
+      --accent: #c59b27;
+      --accent-hover: #d8aa2b;
+      --accent-subtle: rgba(197, 155, 39, 0.12);
+      --success: #16a34a;
+      --danger: #e11d48;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      box-shadow: none !important;
+    }
+
     body {
-      background: var(--bg-dark);
-      color: var(--text-silver);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      padding: 32px;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      padding: 32px 20px;
       display: flex;
       justify-content: center;
+      font-size: 13px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
+
     .container {
-      max-width: 650px;
+      max-width: 620px;
       width: 100%;
-      background: var(--bg-panel);
+      background: var(--bg-subtle);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 28px;
     }
+
     .header {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
+      padding-bottom: 18px;
       margin-bottom: 24px;
     }
-    .header img { width: 36px; height: 36px; }
-    .header h1 { font-size: 20px; color: #ffffff; font-weight: 700; }
-    .header p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+    .header img {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+    }
+
+    .header h1 {
+      font-size: 16px;
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .header p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
     .section {
       margin-bottom: 24px;
     }
+
     .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent-gold);
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      color: var(--accent);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       margin-bottom: 12px;
     }
+
     .field-group {
       margin-bottom: 16px;
     }
+
     label {
       display: block;
-      font-size: 13px;
-      color: #ffffff;
+      font-size: 12.5px;
+      color: var(--text-primary);
       font-weight: 600;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
+
     .desc {
-      font-size: 12px;
-      color: var(--text-muted);
+      font-size: 11.5px;
+      color: var(--text-secondary);
       margin-bottom: 8px;
+      line-height: 1.4;
     }
+
     input[type="text"], select {
       width: 100%;
-      background: var(--bg-card);
+      background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 10px 12px;
-      color: #ffffff;
+      color: var(--text-primary);
       font-size: 13px;
+      font-family: inherit;
       outline: none;
+      transition: border-color 0.15s ease;
     }
+
     input[type="text"]:focus, select:focus {
-      border-color: var(--accent-gold);
+      border-color: var(--border-focus);
     }
+
     .btn-row {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
     }
+
     .btn {
-      padding: 10px 18px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
       cursor: pointer;
-      border: none;
-      transition: all 0.2s;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      font-family: inherit;
     }
+
     .btn-primary {
-      background: var(--accent-gold);
-      color: #071a1b;
-      box-shadow: 0 0 10px var(--accent-glow);
+      background: var(--accent);
+      color: #090d0f;
+      border-color: var(--accent);
     }
+
     .btn-primary:hover {
-      background: #fbbf24;
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
+
     .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-silver);
-      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border);
     }
+
     .btn-secondary:hover {
-      border-color: var(--accent-gold);
-      color: var(--accent-gold);
+      border-color: var(--accent);
+      background: var(--bg-surface-hover);
     }
+
     .test-result {
-      margin-top: 8px;
+      margin-top: 10px;
       font-size: 12px;
+      font-family: var(--font-mono);
       padding: 8px 12px;
-      border-radius: 6px;
+      border-radius: 5px;
       display: none;
     }
+
     .test-result.success {
       display: block;
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(22, 163, 74, 0.1);
       border: 1px solid var(--success);
       color: var(--success);
     }
+
     .test-result.error {
       display: block;
-      background: rgba(239, 68, 68, 0.1);
+      background: rgba(225, 29, 72, 0.1);
       border: 1px solid var(--danger);
       color: var(--danger);
     }
@@ -140,20 +197,20 @@
     <div class="header">
       <img src="icons/icon48.png" alt="Kairo Logo">
       <div>
-        <h1>Kairo Settings & Configuration</h1>
-        <p>Configurable zero-cost local agent backend & executive tone preferences.</p>
+        <h1>Kairo Assistant Settings</h1>
+        <p>Execution endpoint, language model routing, and executive voice thresholds.</p>
       </div>
     </div>
 
     <div class="section">
       <div class="section-title">Backend Connection</div>
       <div class="field-group">
-        <label for="backend-url">Agent Backend Endpoint URL</label>
-        <p class="desc">Local FastAPI server exposing LangGraph multi-agent orchestration and ChromaDB memory.</p>
+        <label for="backend-url">Production API Endpoint</label>
+        <p class="desc">LangGraph multi-agent engine and ChromaDB vector store host.</p>
         <input type="text" id="backend-url" value="https://kairo-wy6s.onrender.com">
       </div>
       <div class="btn-row">
-        <button class="btn btn-secondary" id="test-btn">Test Connection</button>
+        <button class="btn btn-secondary" id="test-btn">Verify Connection</button>
         <div id="test-msg" class="test-result"></div>
       </div>
     </div>
@@ -161,25 +218,25 @@
     <div class="section">
       <div class="section-title">Execution Mode</div>
       <div class="field-group">
-        <label for="mode-select">Operation Mode</label>
-        <p class="desc">Switch between synthetic 40-email fixture set (100% offline) and live Gmail OAuth integration.</p>
+        <label for="mode-select">Runtime Profile</label>
+        <p class="desc">Switch between live cloud Google Workspace integration and offline fixture simulation.</p>
         <select id="mode-select">
-          <option value="demo">Demo Mode (40 Curated Fixture Emails + Calendar Conflict)</option>
-          <option value="live">Live Gmail Mode (Requires Google OAuth Client ID)</option>
+          <option value="live">Live Cloud Mode (Google Workspace + Gemini 3.8 / Groq)</option>
+          <option value="demo">Demo Simulation Mode (Local Fixtures)</option>
         </select>
       </div>
     </div>
 
     <div class="section">
-      <div class="section-title">Unslop & Tone Preferences</div>
+      <div class="section-title">Anti-Slop & Tone Profile</div>
       <div class="field-group">
-        <label for="signoff-input">Default User Sign-off</label>
+        <label for="signoff-input">Executive Sign-off</label>
         <p class="desc">Used by the Reply Drafter agent to match your authentic voice.</p>
         <input type="text" id="signoff-input" value="Best, Alex">
       </div>
       <div class="field-group">
-        <label for="max-sentences">Maximum Sentence Limit</label>
-        <p class="desc">Enforces executive conciseness (banned from exceeding this length).</p>
+        <label for="max-sentences">Sentence Limit</label>
+        <p class="desc">Enforces executive conciseness (anti-slop rule bans exceeding this limit).</p>
         <select id="max-sentences">
           <option value="3">3 Sentences (Ultra Crisp)</option>
           <option value="4" selected>4 Sentences (Standard Executive)</option>
@@ -190,8 +247,8 @@
 
     <div class="btn-row" style="margin-top: 24px; border-top: 1px solid var(--border); padding-top: 18px;">
       <button class="btn btn-primary" id="save-btn">Save Changes</button>
-      <button class="btn btn-secondary" id="demo-page-btn">Open Offline Demo Page</button>
-      <span id="save-status" style="font-size: 13px; color: var(--accent-gold); display: none;">Saved!</span>
+      <button class="btn btn-secondary" id="demo-page-btn">Open Gmail Replica Demo</button>
+      <span id="save-status" style="font-size: 12px; font-family: var(--font-mono); color: var(--accent); display: none;">Configuration saved</span>
     </div>
   </div>
 
@@ -210,7 +267,7 @@
       const url = document.getElementById("backend-url").value.trim();
       const msg = document.getElementById("test-msg");
       msg.className = "test-result";
-      msg.innerText = "Connecting...";
+      msg.innerText = "Interrogating endpoint...";
       msg.style.display = "block";
 
       try {
@@ -218,13 +275,13 @@
         if (res.ok) {
           const data = await res.json();
           msg.className = "test-result success";
-          msg.innerText = `✓ Connected! Backend: ${data.app} (v${data.version}, Primary: ${data.models.primary})`;
+          msg.innerText = `Connected: ${data.app} (v${data.version}, Primary: ${data.models.primary})`;
         } else {
-          throw new Error(`Server returned HTTP ${res.status}`);
+          throw new Error(`HTTP ${res.status}`);
         }
       } catch (err) {
         msg.className = "test-result error";
-        msg.innerText = `✗ Connection failed: ${err.message}. Ensure backend is running.`;
+        msg.innerText = `Connection failed: ${err.message}.`;
       }
     });
 
