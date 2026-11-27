@@ -320,6 +320,7 @@ export default function HomePage() {
               onSelectSample={handleSelectSample}
               onClear={handleClear}
               isLoading={isLoading}
+              lang={lang}
             />
           )}
 
@@ -337,6 +338,7 @@ export default function HomePage() {
               onSelectSample={handleSelectSample}
               onClear={handleClear}
               isLoading={isLoading}
+              lang={lang}
             />
           )}
 
@@ -346,6 +348,7 @@ export default function HomePage() {
               onChange={setUrlContent}
               onClear={handleClear}
               isLoading={isLoading}
+              lang={lang}
             />
           )}
 
@@ -355,6 +358,7 @@ export default function HomePage() {
               onDecoded={setQrContent}
               onClear={handleClear}
               isLoading={isLoading}
+              lang={lang}
             />
           )}
 
@@ -365,6 +369,7 @@ export default function HomePage() {
               onUploadBackendOcr={handleUploadBackendOcr}
               onClear={handleClear}
               isLoading={isLoading}
+              lang={lang}
             />
           )}
 
@@ -373,6 +378,7 @@ export default function HomePage() {
               onUploadApk={handleUploadApk}
               onClear={handleClear}
               isLoading={isLoading}
+              lang={lang}
             />
           )}
 
@@ -413,7 +419,7 @@ export default function HomePage() {
         {/* Live Analysis Verdict & Checklist */}
         {analysisResult && (
           <div>
-            <VerdictCard result={analysisResult} />
+            <VerdictCard result={analysisResult} lang={lang} />
             <ActionChecklist
               incidentId={analysisResult.incident_id}
               initialState={analysisResult.user_action_state}
@@ -422,6 +428,7 @@ export default function HomePage() {
               officialPortals={analysisResult.official_portals}
               shareText={analysisResult.share_text}
               category={analysisResult.category}
+              lang={lang}
               onStateChange={handleStateChange}
               onOpenComplaint={() => setShowComplaintModal(true)}
               onOpenShare={() => setShowShareModal(true)}
@@ -443,10 +450,10 @@ export default function HomePage() {
                 </span>
                 <div>
                   <h3 className="font-serif font-bold text-sm text-[#1C1B18] dark:text-[#EDE8DF]">
-                    Pattern & Keyword Analysis
+                    {t.step1Title}
                   </h3>
                   <p className="text-xs text-[#5C5952] dark:text-[#9E988D] mt-0.5 leading-relaxed">
-                    The input is matched against verified Indian scam templates: fake electricity disconnection alerts, fraudulent KYC warnings, fake UPI collect cashback schemes, digital arrest impersonation, courier redelivery fees, and fake job tasks.
+                    {t.step1Desc}
                   </p>
                 </div>
               </div>
@@ -457,10 +464,10 @@ export default function HomePage() {
                 </span>
                 <div>
                   <h3 className="font-serif font-bold text-sm text-[#1C1B18] dark:text-[#EDE8DF]">
-                    Domain & Header Forensics
+                    {t.step2Title}
                   </h3>
                   <p className="text-xs text-[#5C5952] dark:text-[#9E988D] mt-0.5 leading-relaxed">
-                    Extracted links are checked for punycode homographs, deceptive subdomains, URL shorteners, and suspicious TLDs. For emails, SafeNet detects display-name spoofing, sender and reply-to mismatches, freemail bank impersonation, and HTML hyperlink discrepancies.
+                    {t.step2Desc}
                   </p>
                 </div>
               </div>
@@ -471,10 +478,10 @@ export default function HomePage() {
                 </span>
                 <div>
                   <h3 className="font-serif font-bold text-sm text-[#1C1B18] dark:text-[#EDE8DF]">
-                    Privacy-Preserving Action Mapping
+                    {t.step3Title}
                   </h3>
                   <p className="text-xs text-[#5C5952] dark:text-[#9E988D] mt-0.5 leading-relaxed">
-                    SafeNet never stores the raw message text or addresses. The action engine maps identified threat indicators to step-by-step guidance based on whether you haven&apos;t acted, clicked a link, or transferred funds.
+                    {t.step3Desc}
                   </p>
                 </div>
               </div>
@@ -490,43 +497,43 @@ export default function HomePage() {
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="bg-[#EAE5DA] dark:bg-[#2C2925] border-b border-[#D8D2C5] dark:border-[#36332E] text-[#1C1B18] dark:text-[#EDE8DF] font-serif font-bold">
-                    <th className="p-3 w-1/4">User Status</th>
-                    <th className="p-3 w-1/4">Urgency</th>
-                    <th className="p-3 w-1/2">Immediate Corrective Actions</th>
+                    <th className="p-3 w-1/4">{t.tableUserStatus}</th>
+                    <th className="p-3 w-1/4">{t.tableUrgency}</th>
+                    <th className="p-3 w-1/2">{t.tableActions}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#E3DDCF] dark:divide-[#2E2B26]">
                   <tr>
                     <td className="p-3 font-semibold text-[#1C1B18] dark:text-[#EDE8DF]">
-                      I have not acted
+                      {t.status1Label}
                     </td>
                     <td className="p-3 font-mono text-[#2F6B4F] dark:text-[#4ADE80] font-bold">
-                      Preventative
+                      {t.status1Urgency}
                     </td>
                     <td className="p-3 text-[#5C5952] dark:text-[#9E988D] leading-relaxed">
-                      Do not click links. Do not call the telephone number sent in the message. Report the sender number on Sanchar Saathi (Chakshu) to help disconnect scam lines.
+                      {t.status1Action}
                     </td>
                   </tr>
                   <tr>
                     <td className="p-3 font-semibold text-[#1C1B18] dark:text-[#EDE8DF]">
-                      I clicked or entered details
+                      {t.status2Label}
                     </td>
                     <td className="p-3 font-mono text-[#B04A12] dark:text-[#FB923C] font-bold">
-                      High (Urgent)
+                      {t.status2Urgency}
                     </td>
                     <td className="p-3 text-[#5C5952] dark:text-[#9E988D] leading-relaxed">
-                      Immediately change netbanking passwords, reset UPI PIN, and call your bank to freeze netbanking access. If credentials were entered on a fake site, monitor SMS alerts for unauthorized OTP requests.
+                      {t.status2Action}
                     </td>
                   </tr>
                   <tr>
                     <td className="p-3 font-semibold text-[#1C1B18] dark:text-[#EDE8DF]">
-                      I transferred money
+                      {t.status3Label}
                     </td>
                     <td className="p-3 font-mono text-[#8E1B1B] dark:text-[#F87171] font-bold">
-                      Critical (Golden Hour)
+                      {t.status3Urgency}
                     </td>
                     <td className="p-3 text-[#5C5952] dark:text-[#9E988D] leading-relaxed">
-                      Dial 1930 immediately. Contact your bank customer service to initiate transaction recall. File a formal complaint on cybercrime.gov.in with transaction reference numbers (UTR/RRN).
+                      {t.status3Action}
                     </td>
                   </tr>
                 </tbody>
@@ -541,10 +548,10 @@ export default function HomePage() {
             </h2>
             <div className="text-xs text-[#5C5952] dark:text-[#9E988D] space-y-2 leading-relaxed">
               <p>
-                SafeNet is an automated, rules-based threat scanner designed to catch recognized patterns of Indian cyber fraud. It is not an official government agency and cannot recover stolen money directly.
+                {t.knownLimitP1}
               </p>
               <p>
-                A &quot;Low Risk&quot; verdict indicates that no known scam signatures or malicious indicators were identified. Scammers continuously adapt their language and register new domains. When in doubt, always independently verify alerts by calling your bank or utility provider using official contact numbers from their verified website or card.
+                {t.knownLimitP2}
               </p>
             </div>
           </section>
@@ -555,6 +562,7 @@ export default function HomePage() {
       {showComplaintModal && analysisResult && (
         <ComplaintGenerator
           result={analysisResult}
+          lang={lang}
           onClose={() => setShowComplaintModal(false)}
         />
       )}
@@ -563,6 +571,7 @@ export default function HomePage() {
       {showShareModal && analysisResult && (
         <WhatsAppShareModal
           result={analysisResult}
+          lang={lang}
           onClose={() => setShowShareModal(false)}
         />
       )}

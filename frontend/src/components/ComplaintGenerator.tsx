@@ -2,16 +2,18 @@
 
 import React, { useState } from "react";
 import { X, Copy, DownloadSimple, Check } from "@phosphor-icons/react";
-import { AnalysisResponse } from "@/types";
+import { AnalysisResponse, LanguageCode } from "@/types";
 
 interface ComplaintGeneratorProps {
   result: AnalysisResponse;
   onClose: () => void;
+  lang?: LanguageCode;
 }
 
 export const ComplaintGenerator: React.FC<ComplaintGeneratorProps> = ({
   result,
   onClose,
+  lang = "en",
 }) => {
   const [copied, setCopied] = useState<boolean>(false);
 
@@ -73,21 +75,21 @@ Note: This document provides structured facts to assist in filing an official cy
 
   return (
     <div className="fixed inset-0 z-50 bg-[#1C1B18]/60 flex items-center justify-center p-4">
-      <div className="border border-[#1C1B18] bg-[#FAF8F5] rounded-sm max-w-2xl w-full max-h-[90vh] flex flex-col">
+      <div className="border border-[#1C1B18] dark:border-[#36332E] bg-[#FAF8F5] dark:bg-[#201E1B] rounded-sm max-w-2xl w-full max-h-[90vh] flex flex-col">
         {/* Modal Header */}
-        <div className="px-5 py-3 border-b border-[#D8D2C5] flex items-center justify-between bg-[#F3EFE6]">
+        <div className="px-5 py-3 border-b border-[#D8D2C5] dark:border-[#36332E] flex items-center justify-between bg-[#F3EFE6] dark:bg-[#2C2925]">
           <div>
-            <h3 className="font-serif font-bold text-base text-[#1C1B18]">
+            <h3 className="font-serif font-bold text-base text-[#1C1B18] dark:text-[#EDE8DF]">
               Cyber Crime Complaint Summary
             </h3>
-            <span className="text-xs font-mono text-[#5C5952]">
+            <span className="text-xs font-mono text-[#5C5952] dark:text-[#9E988D]">
               Formatted for cybercrime.gov.in and police reporting
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 hover:bg-[#EAE5DA] rounded-sm text-[#1C1B18]"
+            className="p-1 hover:bg-[#EAE5DA] dark:hover:bg-[#38342F] rounded-sm text-[#1C1B18] dark:text-[#EDE8DF]"
             aria-label="Close modal"
           >
             <X size={20} />
@@ -96,28 +98,37 @@ Note: This document provides structured facts to assist in filing an official cy
 
         {/* Modal Content */}
         <div className="p-5 overflow-y-auto grow">
-          <p className="text-xs text-[#5C5952] mb-3">
+          <p className="text-xs text-[#5C5952] dark:text-[#9E988D] mb-3">
             Copy or download this structured incident summary. You can paste section 4 and the threat findings directly into the description field when filing a complaint on the National Cyber Crime Reporting Portal.
           </p>
-          <pre className="border border-[#D8D2C5] bg-[#F3EFE6] p-4 text-[11px] font-mono text-[#1C1B18] whitespace-pre-wrap rounded-sm leading-relaxed overflow-x-auto">
+          <pre className="border border-[#D8D2C5] dark:border-[#36332E] bg-[#F3EFE6] dark:bg-[#181715] p-4 text-[11px] font-mono text-[#1C1B18] dark:text-[#EDE8DF] whitespace-pre-wrap rounded-sm leading-relaxed overflow-x-auto">
             {complaintText}
           </pre>
         </div>
 
         {/* Modal Actions */}
-        <div className="px-5 py-3 border-t border-[#D8D2C5] bg-[#F3EFE6] flex items-center justify-end gap-3">
+        <div className="px-5 py-3 border-t border-[#D8D2C5] dark:border-[#36332E] bg-[#F3EFE6] dark:bg-[#2C2925] flex items-center justify-end gap-3">
           <button
             type="button"
             onClick={handleCopy}
-            className="border border-[#1F4D3A] text-[#1F4D3A] hover:bg-[#EAE5DA] text-xs font-semibold px-4 py-2 rounded-sm flex items-center gap-1.5 transition-colors"
+            className="border border-[#D8D2C5] dark:border-[#36332E] bg-[#FAF8F5] dark:bg-[#201E1B] hover:bg-[#EAE5DA] dark:hover:bg-[#38342F] text-[#1C1B18] dark:text-[#EDE8DF] text-xs font-semibold px-4 py-2 rounded-sm flex items-center gap-1.5 transition-colors"
           >
-            {copied ? <Check size={16} /> : <Copy size={16} />}
-            {copied ? "Copied to clipboard" : "Copy text"}
+            {copied ? (
+              <>
+                <Check size={16} className="text-[#2F6B4F] dark:text-[#4ADE80]" />
+                Copied to clipboard
+              </>
+            ) : (
+              <>
+                <Copy size={16} />
+                Copy text
+              </>
+            )}
           </button>
           <button
             type="button"
             onClick={handleDownload}
-            className="bg-[#1F4D3A] hover:bg-[#16392B] text-[#FAF8F5] text-xs font-semibold px-4 py-2 rounded-sm flex items-center gap-1.5 transition-colors"
+            className="bg-[#1F4D3A] hover:bg-[#16392B] dark:bg-[#2B6A50] dark:hover:bg-[#388466] text-[#FAF8F5] text-xs font-semibold px-4 py-2 rounded-sm flex items-center gap-1.5 transition-colors"
           >
             <DownloadSimple size={16} />
             Download .txt file
