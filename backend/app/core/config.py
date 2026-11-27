@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     SALT_SECRET: str = "safenet-dev-hmac-domain-salt-secret-change-in-prod"
     
     # Database
-    DATABASE_URL: str = "sqlite+aiosqlite:///./safenet.db"
+    DATABASE_URL: str = "sqlite+aiosqlite:////tmp/safenet.db" if os.environ.get("VERCEL") else "sqlite+aiosqlite:///./safenet.db"
     
     # Redis (Optional)
     REDIS_URL: str = ""
@@ -32,7 +32,11 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> List[str]:
-        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        origins = [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        vercel_url = os.environ.get("VERCEL_URL")
+        if vercel_url:
+            origins.append(f"https://{vercel_url}")
+        return origins
 
     def validate_production_security(self) -> None:
         """Enforces that production deployments do not run with default secret keys."""
